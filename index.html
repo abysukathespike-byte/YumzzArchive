@@ -621,6 +621,122 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
 .auth-logo{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .ripple{position:absolute;border-radius:50%;background:rgba(150,150,150,.35);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none}
 @keyframes ripple{to{transform:scale(2.6);opacity:0}}
+
+/* ── V5 ── */
+.page{padding-bottom:28px}
+.bottom-nav{display:none!important}
+/* eye */
+#log-pass,#reg-pass{padding-right:48px!important}
+.auth-field button.toggle-pass{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:var(--muted);cursor:pointer;z-index:2;border-radius:10px}
+.auth-field button.toggle-pass i{position:static;transform:none;font-size:15px}
+.auth-field button.toggle-pass:active{background:rgba(255,255,255,.06)}
+/* upload overlay input */
+.up-box input[type=file],.pfp-btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.pfp-btn{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--card2);color:var(--text);font-size:12px;font-weight:600;overflow:hidden}
+#bw-cover-inner{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+#bw-cover-inner img{width:100%;max-height:220px;object-fit:cover}
+/* chat fix */
+.chat-messages{scroll-behavior:auto!important}
+.chat-msg{animation:none}
+.chat-msg.new{animation:msg-in .25s ease both}
+/* burger + sidebar */
+.burger{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--border2);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0}
+#sb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:139;opacity:0;pointer-events:none;transition:opacity .3s}
+#sb-overlay.open{opacity:1;pointer-events:auto}
+#sidebar{position:fixed;top:0;bottom:0;left:0;width:280px;max-width:84vw;background:#070707;border-right:1px solid var(--border);z-index:140;transform:translateX(-102%);transition:transform .38s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px))}
+#sidebar.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.6)}
+.sb-user{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--border2);border-radius:16px;margin-bottom:14px}
+.sb-user .nm{font-size:14px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-user .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.sb-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.sb-item{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:12px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,transform .15s;opacity:0;transform:translateX(-12px)}
+#sidebar.open .sb-item{opacity:1;transform:none;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+#sidebar.open .sb-item:nth-child(1){transition-delay:.05s}#sidebar.open .sb-item:nth-child(2){transition-delay:.08s}#sidebar.open .sb-item:nth-child(3){transition-delay:.11s}#sidebar.open .sb-item:nth-child(4){transition-delay:.14s}#sidebar.open .sb-item:nth-child(5){transition-delay:.17s}#sidebar.open .sb-item:nth-child(6){transition-delay:.2s}#sidebar.open .sb-item:nth-child(7){transition-delay:.23s}#sidebar.open .sb-item:nth-child(8){transition-delay:.26s}
+.sb-item i{width:20px;text-align:center;font-size:16px}
+.sb-item:active{transform:scale(.97)}
+.sb-item.active{background:var(--card2);color:var(--text);box-shadow:inset 3px 0 0 var(--text)}
+.sb-sep{height:1px;background:var(--border);margin:8px 6px}
+.sb-foot{text-align:center;font-size:11px;color:var(--muted);padding-top:10px}
+/* nama, badge, avatar rank */
+.un{font-weight:700}
+.un.rk-rookie{color:#9a9a9a}.un.rk-junior,.un.rk-senior{color:#22c55e}.un.rk-pro{color:#3b82f6}.un.rk-master{color:#f97316}.un.rk-mythical{color:#a855f7}
+.un.rk-enthernal{color:#ef4444;text-shadow:0 0 10px rgba(239,68,68,.5)}
+.un.rk-nova{background:linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#06b6d4,#8b5cf6,#f43f5e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rainbow 3s linear infinite}
+@keyframes rainbow{to{background-position:-200% 0}}
+.bdg{--c:#999;display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:middle;white-space:nowrap;color:var(--c);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 14%,#000)}
+.bdg.rk-junior,.bdg.rk-senior{--c:#22c55e}.bdg.rk-pro{--c:#3b82f6}.bdg.rk-master{--c:#f97316}.bdg.rk-mythical{--c:#a855f7}.bdg.rk-enthernal{--c:#ef4444}.bdg.rk-nova{--c:#e879f9}
+.bdg.top.t1{--c:#facc15}.bdg.top.t2{--c:#3b82f6}.bdg.top.t3{--c:#22c55e}.bdg.vp{--c:#f472b6}
+span.av{position:relative;display:inline-block;width:var(--s,48px);height:var(--s,48px);flex-shrink:0;vertical-align:middle}
+span.av>img{position:relative;z-index:2;display:block;width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover;background:#111;border:calc(var(--s,48px)*.055) solid var(--border2)!important}
+span.av.rk-senior>img{border-color:#22c55e!important}
+span.av.rk-pro>img{border-color:#3b82f6!important}
+span.av.rk-master>img{border-color:#f97316!important}
+span.av.rk-mythical>img{border-color:#a855f7!important;box-shadow:0 0 16px #a855f7aa}
+span.av.rk-enthernal>img{border-color:#ef4444!important;animation:burn 1.3s ease-in-out infinite}
+@keyframes burn{50%{box-shadow:0 0 18px 3px #ef4444cc}0%,100%{box-shadow:0 0 8px #ef4444aa}}
+span.av.rk-nova::before{content:'';position:absolute;inset:calc(var(--s,48px)*-.06);border-radius:50%;background:conic-gradient(#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#8b5cf6,#f43f5e);animation:spin 3s linear infinite;z-index:1}
+span.av.rk-nova>img{border-color:transparent!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+.av-fx{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;color:#f97316;font-size:calc(var(--s,48px)*.5);bottom:-6%;filter:drop-shadow(0 0 6px #f97316);animation:flick .55s ease-in-out infinite alternate;transform-origin:50% 100%;z-index:0}
+.fl.l{left:-16%}.fl.r{right:-16%;animation-delay:.2s}.fl.c{left:50%;margin-left:calc(var(--s,48px)*-.25);bottom:14%;color:#fb923c;animation-delay:.1s}
+@keyframes flick{from{transform:scale(.88) rotate(-5deg);opacity:.8}to{transform:scale(1.15) rotate(5deg);opacity:1}}
+.horn{position:absolute;top:-14%;width:calc(var(--s,48px)*.26);height:calc(var(--s,48px)*.4);background:linear-gradient(#d8b4fe,#6d28d9);clip-path:polygon(0 100%,40% 0,100% 100%);filter:drop-shadow(0 0 5px #a855f7);z-index:1}
+.horn.l{left:8%;transform:rotate(-26deg)}.horn.r{right:8%;transform:rotate(26deg) scaleX(-1)}
+.crown{position:absolute;left:50%;top:-34%;transform:translateX(-50%);font-size:calc(var(--s,48px)*.42);color:#fbbf24;filter:drop-shadow(0 0 6px #ef4444);z-index:4;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-3px)}}
+.ring{position:absolute;left:50%;top:50%;width:calc(var(--s,48px)*1.7);height:calc(var(--s,48px)*1.7);margin:calc(var(--s,48px)*-.85) 0 0 calc(var(--s,48px)*-.85);border-radius:50%;border:calc(var(--s,48px)*.07) solid transparent;border-image:none;background:conic-gradient(from 0deg,#f43f5e,#f59e0b,#22c55e,#06b6d4,#8b5cf6,#f43f5e) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transform:rotateX(74deg) rotateZ(-22deg);filter:drop-shadow(0 0 5px rgba(232,121,249,.7))}
+.ring.b{z-index:1;clip-path:inset(0 0 50% 0)}.ring.f{z-index:3;clip-path:inset(50% 0 0 0)}
+.av-fx{perspective:300px}
+/* dashboard stats */
+.profile-pfp{overflow:visible!important}
+/* rank page */
+.rk-hero{margin:16px;padding:22px 16px;border-radius:20px;border:1px solid var(--border2);background:linear-gradient(160deg,#141414,#080808);text-align:center;animation:rise .5s both}
+.rk-hero .av{margin:14px auto 8px;display:block}
+.rk-hero .nm{font-size:18px;margin-top:6px}
+.xp-wrap{margin-top:16px;text-align:left}
+.xp-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.xp-bar{height:10px;border-radius:99px;background:#1a1a1a;overflow:hidden;border:1px solid var(--border2)}
+.xp-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c,#fff),#fff);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rk-earn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 16px 16px}
+.rk-earn>div{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:12px 8px;text-align:center;font-size:11px;color:var(--muted)}
+.rk-earn i{display:block;font-size:18px;color:var(--text);margin-bottom:6px}.rk-earn b{display:block;color:var(--text);font-size:13px;margin-top:2px}
+.rk-card{margin:0 16px 10px;padding:14px;background:var(--card);border:1px solid var(--border2);border-radius:16px;animation:rise .45s both}
+.rk-card.cur{border-color:#555;box-shadow:0 0 0 1px #333}
+.rk-card.lock{opacity:.55}
+.rk-top{display:flex;align-items:center;gap:14px;padding-top:12px}
+.rk-top .meta{flex:1;min-width:0}
+.rk-min{font-size:11px;color:var(--muted);margin-top:3px}
+.rk-card ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.rk-card li{font-size:12px;color:#bbb;display:flex;gap:8px;align-items:center}.rk-card li i{color:var(--muted);font-size:10px;width:12px}
+/* leaderboard */
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:34px 16px 0}
+.pod-col{flex:1;max-width:116px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.pod-col.p1{animation-delay:.1s}.pod-col.p2{animation-delay:.25s}.pod-col.p3{animation-delay:.4s}
+.pod-col .nm{font-size:12px;margin-top:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-col .xp{font-size:10.5px;color:var(--muted);margin-top:2px}
+.pod-trophy{color:#facc15;font-size:20px;margin-bottom:8px;animation:bob2 2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(250,204,21,.6))}
+@keyframes bob2{50%{transform:translateY(-4px)}}
+.pod-block{width:100%;margin-top:10px;border-radius:14px 14px 0 0;display:flex;justify-content:center;padding-top:10px;font-weight:800;font-size:22px;border:1px solid var(--c);border-bottom:none;color:var(--c);background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 28%,#000),#000)}
+.p1{--c:#facc15}.p1 .pod-block{height:112px}.p2{--c:#3b82f6}.p2 .pod-block{height:82px}.p3{--c:#22c55e}.p3 .pod-block{height:62px}
+.lb-list{padding:16px}
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--border2);border-radius:14px;margin-bottom:8px;animation:rise .4s both}
+.lb-row.me{border-color:#555}
+.lb-row .pos{width:26px;text-align:center;font-weight:800;color:var(--muted);font-size:14px}
+.lb-row .mid{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .xp{font-size:12px;font-weight:700}.lb-row .xp small{display:block;color:var(--muted);font-weight:500;font-size:10px;text-align:right}
+/* season */
+#season-overlay{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.94);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:28px}
+#season-overlay.hidden{display:none}
+.so-box{max-width:340px;text-align:center;animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
+.so-ico{width:68px;height:68px;border-radius:22px;background:var(--card);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 18px;animation:float 3.5s ease-in-out infinite}
+.so-box h2{font-size:20px;margin-bottom:10px}.so-box p{font-size:14px;color:#bbb;line-height:1.7;white-space:pre-wrap}
+#so-count{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:18px;letter-spacing:2px}
+.so-link{margin-top:22px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+.sbar{position:fixed;left:0;right:0;z-index:150;height:22px;line-height:22px;font-size:10px;font-weight:600;text-align:center;background:#1a1400;color:var(--yellow);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 10px}
+.sbar.top{top:0;border-bottom:1px solid #4d3b00}.sbar.bottom{bottom:0;border-top:1px solid #4d3b00}
+.has-sbar header{top:22px}.has-sbar #main-app{padding-top:22px;padding-bottom:22px}
+.admin-row textarea{flex:1;padding:12px;border-radius:10px;background:var(--card2);border:1px solid var(--border2);color:var(--text);font-size:13px;resize:vertical;font-family:inherit}
 </style>
 </head>
 <body>
@@ -681,7 +797,7 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
       <div class="auth-field">
         <i class="fa-solid fa-lock"></i>
         <input type="password" id="log-pass" placeholder="Password">
-        <i class="fa-solid fa-eye toggle-pass" onclick="togglePass('log-pass',this)"></i>
+        <button type="button" class="toggle-pass" aria-label="Tampilkan password" onmousedown="event.preventDefault()" onclick="togglePass('log-pass',this)"><i class="fa-solid fa-eye-slash"></i></button>
       </div>
       <button class="auth-btn-primary" id="login-btn" onclick="loginUser()">
         <i class="fa-solid fa-right-to-bracket"></i> Masuk
@@ -696,7 +812,7 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
       <div class="auth-field">
         <i class="fa-solid fa-lock"></i>
         <input type="password" id="reg-pass" placeholder="Password (min 5 karakter)">
-        <i class="fa-solid fa-eye toggle-pass" onclick="togglePass('reg-pass',this)"></i>
+        <button type="button" class="toggle-pass" aria-label="Tampilkan password" onmousedown="event.preventDefault()" onclick="togglePass('reg-pass',this)"><i class="fa-solid fa-eye-slash"></i></button>
       </div>
       <div class="auth-field">
         <i class="fa-solid fa-lock"></i>
@@ -714,6 +830,7 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
 <!-- ═══ MAIN APP ═══ -->
 <div id="main-app" class="hidden">
   <header>
+    <button class="burger" onclick="toggleSidebar()" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     <img class="brand-txt" src="assets/teks.png" alt="Yumzz Archive" onerror="this.style.display='none'">
     <div class="header-badge" id="header-access-badge">Standar</div>
   </header>
@@ -726,7 +843,7 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
     <div class="profile-card">
       <div class="profile-content">
         <div class="profile-pfp">
-          <img id="home-pfp" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=52" alt="">
+          <span class="av" id="home-av" data-size="52"><img id="home-pfp" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=52" alt=""></span>
           <span class="online-dot"></span>
         </div>
         <div class="profile-info">
@@ -738,19 +855,19 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-icon" style="background:#001a09;border:1px solid #004d1a"><i class="fa-solid fa-battery-three-quarters" style="color:var(--green)"></i></div>
-        <div class="stat-info"><div class="val" id="stat-bat">--</div><div class="lbl">Battery</div></div>
+        <div class="stat-info"><div class="val" id="stat-bat">--</div><div class="lbl">Baterai</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#0a0f1a;border:1px solid #1e3a5f"><i class="fa-solid fa-tachometer-alt" style="color:var(--blue)"></i></div>
+        <div class="stat-icon" style="background:#1a1400;border:1px solid #4d3b00"><i class="fa-solid fa-flag-checkered" style="color:var(--yellow)"></i></div>
+        <div class="stat-info"><div class="val" id="stat-season">Season 1</div><div class="lbl">Season</div></div>
+      </div>
+      <div class="stat-card" onclick="switchPage('rank')" style="cursor:pointer">
+        <div class="stat-icon" id="stat-rank-ico" style="background:#0d0a1a;border:1px solid #2d1f4d"><i class="fa-solid fa-ranking-star" style="color:var(--purple)"></i></div>
+        <div class="stat-info"><div class="val" id="stat-rank">Rookie</div><div class="lbl" id="stat-exp">0 EXP</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#0a0f1a;border:1px solid #1e3a5f"><i class="fa-solid fa-gauge-high" style="color:var(--blue)"></i></div>
         <div class="stat-info"><div class="val" id="stat-ping">-- ms</div><div class="lbl">Ping</div></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon" style="background:#1a1400;border:1px solid #4d3b00"><i class="fa-solid fa-wifi" style="color:var(--yellow)"></i></div>
-        <div class="stat-info"><div class="val" id="stat-net">--</div><div class="lbl">Network</div></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon" style="background:#0d0a1a;border:1px solid #2d1f4d"><i class="fa-solid fa-desktop" style="color:var(--purple)"></i></div>
-        <div class="stat-info"><div class="val" id="stat-plat">--</div><div class="lbl">Platform</div></div>
       </div>
     </div>
     <div class="console-wrap">
@@ -880,36 +997,13 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
     </div>
   </div>
 
-  <!-- STORE -->
-  <div id="page-store" class="page hidden">
-    <div class="section-header" style="padding-top:20px"><h3>Store</h3></div>
-    <div class="tabs-store">
-      <div class="tab-store-btn active" onclick="switchStoreTab('role')">Role</div>
-      <div class="tab-store-btn" onclick="switchStoreTab('quota')">Quota</div>
-      <div class="tab-store-btn" onclick="switchStoreTab('riwayat')">Riwayat</div>
-    </div>
-    <div id="store-role-view" style="padding:0 16px 16px">
-      <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block">Pilih Role:</label>
-      <div class="custom-select-btn" onclick="document.getElementById('role-modal').classList.add('active')"><span id="selected-role-text">Pilih Role</span><i class="fa-solid fa-chevron-down"></i></div>
-      <div id="waktu-container" style="margin-top:16px;display:none">
-        <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block">Pilih Waktu:</label>
-        <div class="grid-waktu" id="waktu-grid"></div>
-        <button class="btn" style="margin-top:20px;width:100%" onclick="lanjutBayar()">BAYAR SEKARANG</button>
-      </div>
-    </div>
-    <div id="store-quota-view" class="hidden" style="padding:0 16px 16px">
-      <p style="color:var(--muted);font-size:13px;text-align:center;padding:10px 0 16px">Script premium (Keyless) dibatasi 3x/hari untuk akses Standar.</p>
-      <div class="quota-buy-card">
-        <div class="qb-left">
-          <div class="qb-title"><i class="fa-solid fa-key" style="color:var(--orange)"></i> Bebas 1 Key Premium</div>
-          <div class="qb-sub">Nambah 1x kuota buka script premium, dipakai di luar jatah harian</div>
-        </div>
-        <button class="qb-btn" onclick="buyBonusKey()">Rp200</button>
-      </div>
-      <button class="btn" style="width:100%;margin-bottom:10px" onclick="switchStoreTab('role')"><i class="fa-solid fa-crown"></i> Lihat Role VIP/VVIP</button>
-      <button class="btn btn-outline" style="width:100%" onclick="openAccPanel('redeem')"><i class="fa-solid fa-gift"></i> Redeem Code</button>
-    </div>
-    <div id="store-riwayat-view" class="hidden" style="padding:0 16px 16px"><div id="riwayat-list"></div></div>
+  <!-- RANK -->
+  <div id="page-rank" class="page hidden"><div id="rank-body"></div></div>
+
+  <!-- LEADERBOARD -->
+  <div id="page-leaderboard" class="page hidden">
+    <div class="section-header" style="padding-top:20px"><h3><i class="fa-solid fa-trophy" style="color:var(--yellow)"></i> Leaderboard</h3><span class="see-all" id="lb-season"></span></div>
+    <div id="lb-body"></div>
   </div>
 
   <!-- TOOLS -->
@@ -957,7 +1051,7 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
   <div id="page-account" class="page hidden">
     <div class="acc-hero">
       <div class="acc-pfp-wrap" onclick="openAccPanel('settings')">
-        <img id="acc-pfp" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt="">
+        <span class="av" id="acc-av" data-size="84"><img id="acc-pfp" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt=""></span>
         <span class="edit-pfp"><i class="fa-solid fa-pen"></i></span>
       </div>
       <div class="acc-name" id="acc-name">Username</div>
@@ -1002,16 +1096,26 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
     <button class="btn-danger btn-full" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
   </div>
 
-  <!-- NAV -->
-  <div class="bottom-nav">
-    <div class="nav-item active" onclick="switchPage('home',this)"><i class="fa-solid fa-house"></i>Home</div>
-    <div class="nav-item" onclick="switchPage('vault',this)"><i class="fa-solid fa-box-archive"></i>Vault</div>
-    <div class="nav-item" onclick="switchPage('sosial',this)"><i class="fa-solid fa-users"></i>Sosial</div>
-    <div class="nav-item" onclick="switchPage('store',this)"><i class="fa-solid fa-store"></i>Store</div>
-    <div class="nav-item" onclick="switchPage('tools',this)"><i class="fa-solid fa-toolbox"></i>Tools</div>
-    <div class="nav-item" onclick="switchPage('about',this)"><i class="fa-solid fa-circle-info"></i>About</div>
-    <div class="nav-item" onclick="switchPage('account',this)"><i class="fa-solid fa-user"></i>Akun</div>
-  </div>
+  <!-- SIDEBAR -->
+  <div id="sb-overlay" onclick="closeSidebar()"></div>
+  <aside id="sidebar">
+    <div class="sb-user">
+      <span class="av" id="sb-av" data-size="46"><img id="sb-pfp" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=64" alt=""></span>
+      <div style="min-width:0"><div class="nm" id="sb-name">User</div><div class="sub" id="sb-sub">Rookie</div></div>
+    </div>
+    <div class="sb-list">
+      <div class="sb-item active" data-p="home" onclick="switchPage('home')"><i class="fa-solid fa-house"></i>Home</div>
+      <div class="sb-item" data-p="vault" onclick="switchPage('vault')"><i class="fa-solid fa-box-archive"></i>Vault</div>
+      <div class="sb-item" data-p="sosial" onclick="switchPage('sosial')"><i class="fa-solid fa-users"></i>Sosial</div>
+      <div class="sb-item" data-p="rank" onclick="switchPage('rank')"><i class="fa-solid fa-ranking-star"></i>Rank</div>
+      <div class="sb-item" data-p="leaderboard" onclick="switchPage('leaderboard')"><i class="fa-solid fa-trophy"></i>Leaderboard</div>
+      <div class="sb-sep"></div>
+      <div class="sb-item" data-p="tools" onclick="switchPage('tools')"><i class="fa-solid fa-toolbox"></i>Tools</div>
+      <div class="sb-item" data-p="about" onclick="switchPage('about')"><i class="fa-solid fa-circle-info"></i>About</div>
+      <div class="sb-item" data-p="account" onclick="switchPage('account')"><i class="fa-solid fa-user"></i>Akun</div>
+    </div>
+    <div class="sb-foot">V1 · 2026</div>
+  </aside>
 </div>
 
 <!-- Account Sub-Panels -->
@@ -1025,11 +1129,10 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
       <label>Foto Profil</label>
       <div class="pfp-up">
         <img id="set-pfp-preview" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt="">
-        <div><button type="button" onclick="document.getElementById('pfp-file').click()"><i class="fa-solid fa-camera"></i> Ganti Foto</button>
+        <div><label class="pfp-btn"><i class="fa-solid fa-camera"></i> Ganti Foto<input type="file" id="pfp-file" accept="image/*" onchange="pickPfp(this)"></label>
         <div class="form-hint" id="pfp-hint">JPG/PNG, maks 5MB</div></div>
       </div>
-      <input type="file" id="pfp-file" accept="image/*" class="hidden" onchange="pickPfp(this)">
-      <input type="hidden" id="set-pfp">
+            <input type="hidden" id="set-pfp">
     </div>
     <div class="form-group">
       <label>Username</label>
@@ -1128,12 +1231,23 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
       <div class="admin-row"><input id="code-text" placeholder="Kode (kosong = acak)" style="text-transform:uppercase"><button onclick="stGenCode()"><i class="fa-solid fa-dice"></i></button></div>
       <div class="admin-row"><select id="code-role"><option value="">Role: tidak diubah</option><option>Premium</option><option>VIP</option><option>VVIP</option><option>VVIP+</option></select><select id="code-rank"><option value="">Rank: tidak diubah</option><option>Rookie</option><option>Junior</option><option>Senior</option><option>Pro</option><option>Master</option><option>Mythical</option><option>Enthernal</option><option>Nova Prix</option></select></div>
       <div class="admin-row"><input id="code-days" type="number" min="0" placeholder="Durasi role (hari, 0=permanen)"><input id="code-quota" type="number" min="0" placeholder="+ Kuota key"></div>
-      <div class="admin-row"><input id="code-uses" type="number" min="1" placeholder="Maks pemakai (default 1)"></div>
+      <div class="admin-row"><input id="code-exp" type="number" min="0" placeholder="+ EXP"><input id="code-uses" type="number" min="1" placeholder="Jumlah user (default 1)"></div>
       <div class="admin-toggle-row"><span>Reset kuota harian</span><button class="toggle" id="code-reset" onclick="this.classList.toggle('on')"></button></div>
       <div class="admin-row"><button onclick="stCreateCode()" style="width:100%">Buat Kode</button></div>
       <h4>Daftar Kode</h4><div class="st-list" id="st-code-list"></div>
     </div>
     <div class="st-sec hidden" id="st-blog"><div class="st-list" id="st-blog-list"></div></div>
+    <div class="st-sec hidden" id="st-season">
+      <div class="st-row"><div class="st-top"><div class="st-main"><b>Season saat ini: <span id="st-season-n">1</span></b><p>Naikkan season untuk reset EXP &amp; rank semua user dan menghapus Global Chat. User yang mencapai Nova Prix mendapat badge VP.</p></div></div>
+        <div class="st-acts"><button class="st-btn danger" onclick="stSeasonNext()"><i class="fa-solid fa-rotate"></i> Naikkan Season</button></div></div>
+      <div class="admin-toggle-row"><span>Season Mode</span><button class="toggle" id="st-season-on" onclick="this.classList.toggle('on')"></button></div>
+      <h4>Jenis Informasi</h4>
+      <div class="admin-row"><select id="st-season-type" onchange="stSeasonTpl(true)"><option value="info">Informasi (popup + countdown 1 menit)</option><option value="prep">Bersiap (banner kecil atas &amp; bawah)</option><option value="soon">Segera (app ditutup untuk non-admin)</option></select></div>
+      <h4>Teks</h4>
+      <div class="admin-row"><textarea id="st-season-text" rows="4" maxlength="400" placeholder="Teks informasi..."></textarea></div>
+      <div class="st-acts" style="margin:-2px 0 12px"><button class="st-btn" onclick="stSeasonTpl()">Pakai Template</button></div>
+      <div class="admin-row"><button onclick="stSeasonApply()" style="width:100%">Terapkan</button></div>
+    </div>
     <div class="st-sec hidden" id="st-bc">
       <div class="admin-toggle-row"><span>Mode Maintenance</span><button class="toggle" id="admin-maint-toggle" onclick="adminToggleMaintenance()"></button></div>
       <h4>Siaran ke Semua User</h4><p class="st-sub" id="st-bc-cur"></p>
@@ -1169,6 +1283,8 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
   </div>
 </div>
 
+<div id="season-overlay" class="hidden"><div class="so-box"><div class="so-ico"><i class="fa-solid fa-flag-checkered"></i></div><h2 id="so-title"></h2><p id="so-text"></p><div id="so-count" class="hidden"></div><button class="so-link hidden" id="so-staff" onclick="seasonStaffTry()">Masuk sebagai staf</button></div></div>
+<div class="sbar top hidden" id="sbar-top"></div><div class="sbar bottom hidden" id="sbar-bottom"></div>
 <div class="sx-overlay" id="sx-modal"><div class="sx-box"><div class="sx-ico" id="sx-ico"></div><h3 id="sx-title"></h3><p id="sx-text"></p><input id="sx-input" class="hidden"><div class="sx-actions"><button class="sx-b ghost hidden" id="sx-cancel">Batal</button><button class="sx-b" id="sx-ok">OK</button></div></div></div>
 <!-- BLOG PANELS -->
 <div class="acc-panel" id="panel-blog">
@@ -1180,8 +1296,8 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
   <div class="acc-panel-header"><div class="acc-panel-back" onclick="closeAccPanel('blogwrite')"><i class="fa-solid fa-arrow-left"></i></div><span class="acc-panel-title">Tulis Artikel</span></div>
   <div class="acc-panel-body">
     <div class="form-group"><label>Foto Cover (opsional)</label>
-      <div class="up-box" id="bw-cover-box" onclick="document.getElementById('bw-file').click()"><i class="fa-regular fa-image" style="font-size:26px"></i><span>Tap untuk upload foto</span></div>
-      <input type="file" id="bw-file" accept="image/*" class="hidden" onchange="pickBlogCover(this)"></div>
+      <div class="up-box" id="bw-cover-box"><div id="bw-cover-inner"><i class="fa-regular fa-image" style="font-size:26px"></i><span>Tap untuk upload foto</span></div>
+      <input type="file" id="bw-file" accept="image/*" onchange="pickBlogCover(this)"></div></div>
     <div class="form-group"><label>Judul</label><input class="form-input" id="bw-title" maxlength="100" placeholder="Judul artikel"></div>
     <div class="form-group"><label>Isi Artikel</label><textarea class="form-input" id="bw-content" rows="10" maxlength="5000" placeholder="Tulis ceritamu, tips, atau info untuk komunitas..." style="resize:vertical"></textarea>
       <div class="form-hint">Pakai baris kosong untuk pisah paragraf. Jaga sopan &amp; no spam.</div></div>
@@ -1193,34 +1309,10 @@ header{background:rgba(0,0,0,.78);backdrop-filter:blur(18px)}
   <div class="acc-panel-body" id="blog-read-body"></div>
 </div>
 
-<!-- Modal Role -->
-<div class="modal-overlay" id="role-modal" onclick="if(event.target===this)this.classList.remove('active')">
-  <div class="modal-sheet"><div class="modal-handle"></div><div class="modal-body">
-    <h3>Pilih Role</h3>
-    <div onclick="pilihRole('VIP')" style="background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:14px;margin-top:12px;cursor:pointer"><h3 style="font-size:14px"><i class="fa-solid fa-star" style="color:var(--acc-vip)"></i> VIP</h3><p style="font-size:12px;color:var(--muted)">Badge emas + bebas batas script premium</p></div>
-    <div onclick="pilihRole('VVIP')" style="background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:14px;margin-top:12px;cursor:pointer"><h3 style="font-size:14px"><i class="fa-solid fa-crown" style="color:var(--acc-vvip)"></i> VVIP</h3><p style="font-size:12px;color:var(--muted)">Badge glow + bebas batas script premium</p></div>
-    <button class="btn btn-outline" style="margin-top:20px;width:100%" onclick="document.getElementById('role-modal').classList.remove('active')">Batal</button>
-  </div></div>
-</div>
-
-<!-- Modal QRIS -->
-<div class="modal-overlay" id="qris-modal" onclick="if(event.target===this)batalQRIS()">
-  <div class="modal-sheet"><div class="modal-handle"></div><div class="modal-body" style="text-align:center">
-    <h3>Pembayaran QRIS</h3>
-    <p style="color:var(--muted);font-size:12px;margin:4px 0 16px">ID: <span id="qris-id">TRX-...</span></p>
-    <div style="background:#fff;padding:10px;border-radius:10px;width:200px;height:200px;margin:0 auto;display:flex;align-items:center;justify-content:center"><img id="qris-img" src="" style="width:100%;height:100%;object-fit:contain"></div>
-    <p style="color:var(--yellow);font-weight:700;font-size:14px;margin-top:12px" id="qris-timer">05:00</p>
-    <button class="btn" style="margin-top:16px;width:100%" onclick="cekStatusQRIS()"><i class="fa-solid fa-rotate"></i> Cek Status</button>
-    <button class="btn btn-outline" style="margin-top:10px;width:100%" onclick="batalQRIS()">Batal</button>
-  </div></div>
-</div>
-
-<!-- Modal Kuota Habis -->
 <div class="modal-overlay" id="kuota-habis-modal" onclick="if(event.target===this)this.classList.remove('active')">
   <div class="modal-sheet"><div class="modal-handle"></div><div class="modal-body">
     <h3><i class="fa-solid fa-lock"></i> Akses Premium Terbatas</h3>
     <p style="font-size:13px;color:var(--muted);margin:10px 0 20px">Kamu sudah mencapai batas 3 script premium (Keyless) hari ini untuk akses Standar.</p>
-    <button class="btn" style="margin-bottom:8px;width:100%" onclick="document.getElementById('kuota-habis-modal').classList.remove('active');switchPage('store',document.querySelectorAll('.nav-item')[3])">Upgrade Role</button>
     <button class="btn btn-outline" style="margin-bottom:8px;width:100%" onclick="document.getElementById('kuota-habis-modal').classList.remove('active');openAccPanel('redeem')">Redeem Code</button>
     <button class="btn btn-outline" style="width:100%" onclick="document.getElementById('kuota-habis-modal').classList.remove('active')">Tunggu Besok</button>
   </div></div>
@@ -1322,14 +1414,6 @@ let currentSlug = "";
 let globalChatListener = null;
 let newestPage = 1;
 let recPage = 1;
-let currentRoleSelected = null;
-let currentWaktuSelected = null;
-let currentHargaSelected = 0;
-let currentTRX = null;
-let qrisTimer = null;
-let qrisCountdown = 300;
-let pollingTimer = null;
-const MYQRIS_KEY = "56RPF";
 const SUPER_ADMIN_USERNAME = "yummy"; // username "Yummy" otomatis jadi OWNER
 
 // ── XSS GUARD ──
@@ -1424,13 +1508,18 @@ if(navigator.getBattery){
     setB();b.addEventListener('levelchange',setB);
   });
 } else document.getElementById("stat-bat").textContent="N/A";
-const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-if(conn){
-  document.getElementById("stat-net").textContent=(conn.effectiveType||"--").toUpperCase();
-  document.getElementById("stat-ping").textContent=(conn.rtt||"--")+" ms";
+let pinging=false;
+async function pingGoogle(){
+  if(pinging||document.hidden) return; pinging=true;
+  const el=document.getElementById("stat-ping"), t=performance.now();
+  try{
+    await fetch("https://www.google.com/generate_204?_="+Date.now(),{mode:"no-cors",cache:"no-store"});
+    const ms=Math.round(performance.now()-t);
+    el.textContent=ms+" ms"; el.style.color=ms<120?"var(--green)":ms<300?"var(--yellow)":"var(--red)";
+  }catch(e){ el.textContent="Offline"; el.style.color="var(--red)"; }
+  pinging=false;
 }
-const ua=navigator.userAgent;
-document.getElementById("stat-plat").textContent=/iPhone|iPad/.test(ua)?"iOS":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":"Web";
+pingGoogle(); setInterval(pingGoogle,2000);
 
 // ── AUTH ──
 window.switchAuthTab = function(t) {
@@ -1439,10 +1528,11 @@ window.switchAuthTab = function(t) {
   document.getElementById("login-form").classList.toggle("hidden",t!=="login");
   document.getElementById("register-form").classList.toggle("hidden",t!=="register");
 }
-window.togglePass = function(id,el) {
-  const inp=document.getElementById(id);
-  inp.type=inp.type==="password"?"text":"password";
-  el.classList.toggle("fa-eye");el.classList.toggle("fa-eye-slash");
+window.togglePass = function(id,btn) {
+  const inp=document.getElementById(id), show=inp.type==="password";
+  inp.type=show?"text":"password";
+  btn.querySelector("i").className=show?"fa-solid fa-eye":"fa-solid fa-eye-slash";
+  btn.setAttribute("aria-label",show?"Sembunyikan password":"Tampilkan password");
 }
 window.registerUser = async function() {
   const btn=document.getElementById("register-btn");
@@ -1508,7 +1598,7 @@ window.loginUser = async function() {
     btn.disabled=false; btn.style.opacity=1; btn.innerHTML=origHtml;
   }
 }
-window.logout = function() { localStorage.removeItem("yv_session"); location.reload(); }
+window.logout = function() { localStorage.removeItem("yv_session"); Object.keys(sessionStorage).filter(k=>k.startsWith("yv_so_")).forEach(k=>sessionStorage.removeItem(k)); location.reload(); }
 
 // ── INIT ──
 async function initApp() {
@@ -1527,7 +1617,7 @@ async function initApp() {
     const pfp=currentUser.pfp||`https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.username)}&background=111&color=fff&size=80`;
     document.getElementById("home-pfp").src=pfp;
     document.getElementById("home-name").innerHTML=formatNameTag(currentUser);
-    document.getElementById("home-access").textContent="Access · "+currentUser.access;
+    document.getElementById("home-access").textContent="Role · "+currentUser.access;
     document.getElementById("acc-pfp").src=pfp;
     document.getElementById("acc-name").textContent=currentUser.username;
     document.getElementById("acc-id").textContent="ID: "+uid;
@@ -1538,6 +1628,7 @@ async function initApp() {
     document.getElementById("header-access-badge").textContent=currentUser.access;
     document.getElementById("set-pfp").value=currentUser.pfp||"";
     document.getElementById("set-username").value=currentUser.username||"";
+    afterLogin();
     // About users count
     const usersSnap=await get(ref(db,'users'));
     if(usersSnap.exists()) document.getElementById("about-users").textContent=Object.keys(usersSnap.val()).length;
@@ -1574,20 +1665,28 @@ function hasUnlimitedQuota() {
 
 // ── UPLOAD FOTO (termai) ──
 const UP_URL="https://c.termai.cc/api/upload?key=AIzaBj7z2z3xBjsk";
-async function uploadImage(file){
+function compressImage(file,max,q){return new Promise((res,rej)=>{
+  const img=new Image(), u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q));};
+  img.onerror=()=>rej(new Error('Gambar tidak bisa dibaca'));img.src=u;});}
+async function uploadImage(file,max=1000){
   if(!file||!file.type.startsWith('image/')) throw new Error('File harus berupa gambar');
-  if(file.size>5*1024*1024) throw new Error('Ukuran maks 5MB');
-  const fd=new FormData(); fd.append('file',file,file.name);
-  const r=await fetch(UP_URL,{method:'POST',body:fd});
-  const j=await r.json();
-  if(!j||!j.status||!j.path) throw new Error('Upload gagal');
-  return j.path;
+  if(file.size>8*1024*1024) throw new Error('Ukuran maks 8MB');
+  try{
+    const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),15000);
+    const fd=new FormData(); fd.append('file',file,file.name);
+    const r=await fetch(UP_URL,{method:'POST',body:fd,signal:ctl.signal}); clearTimeout(to);
+    const j=await r.json();
+    if(j&&j.status&&j.path) return j.path;
+  }catch(e){}
+  // cadangan: kompres & simpan langsung (dipakai jika server upload tidak bisa diakses dari browser)
+  return await compressImage(file,max,.72);
 }
 window.pickPfp=async function(inp){
   const f=inp.files[0]; if(!f) return;
   const hint=document.getElementById('pfp-hint'); hint.textContent='Mengupload...';
   try{
-    const url=await uploadImage(f);
+    const url=await uploadImage(f,256);
     document.getElementById('set-pfp').value=url;
     document.getElementById('set-pfp-preview').src=url;
     hint.textContent='Foto siap. Tekan Simpan Perubahan.';
@@ -1634,12 +1733,12 @@ async function loadBlogList(){
 window.openBlogWrite=function(){
   blogCoverUrl="";
   document.getElementById('bw-title').value="";document.getElementById('bw-content').value="";
-  document.getElementById('bw-cover-box').innerHTML='<i class="fa-regular fa-image" style="font-size:26px"></i><span>Tap untuk upload foto</span>';
+  document.getElementById('bw-cover-inner').innerHTML='<i class="fa-regular fa-image" style="font-size:26px"></i><span>Tap untuk upload foto</span>';
   openAccPanel('blogwrite');
 };
 window.pickBlogCover=async function(inp){
   const f=inp.files[0]; if(!f) return;
-  const box=document.getElementById('bw-cover-box'); box.innerHTML='<span>Mengupload...</span>';
+  const box=document.getElementById('bw-cover-inner'); box.innerHTML='<i class="fa-solid fa-spinner fa-spin" style="font-size:22px"></i><span>Mengupload...</span>';
   try{ blogCoverUrl=await uploadImage(f); box.innerHTML=`<img src="${escapeHtml(blogCoverUrl)}" alt="">`; }
   catch(e){ blogCoverUrl=""; box.innerHTML='<i class="fa-regular fa-image" style="font-size:26px"></i><span>Tap untuk upload foto</span>'; showToast(e.message,'error'); }
   inp.value='';
@@ -1728,7 +1827,7 @@ async function handleHashRoute() {
 // ── FORMAT ──
 function formatNameTag(u){
   const color=getRankColor(u.rank);
-  let name=`<span style="color:${color}">${escapeHtml(u.username)}</span>`;
+  let name=`<span class="un rk-${rankSlug(u.rank)}">${escapeHtml(u.username)}</span>`;
   const badges={Premium:`border-premium`,VIP:`border-vip`,"VVIP+":`border-vvip`,MODERATOR:`border-mod`,ADMIN:`border-admin`,OWNER:`border-owner`};
   const icons={Premium:`<i class="fa-solid fa-gem" style="color:var(--acc-premium)"></i>`,VIP:`<i class="fa-solid fa-star" style="color:var(--acc-vip)"></i>`,"VVIP+":`<i class="fa-solid fa-crown" style="color:var(--acc-vvip)"></i>`,MODERATOR:`<i class="fa-solid fa-shield-halved" style="color:var(--acc-mod)"></i>`,ADMIN:`<i class="fa-solid fa-user-gear" style="color:var(--acc-admin)"></i>`,OWNER:`<i class="fa-solid fa-fire" style="color:var(--acc-owner)"></i>`};
   if(badges[u.access]) name=`<span class="${badges[u.access]}">${icons[u.access]||""} ${name}</span>`;
@@ -1737,13 +1836,15 @@ function formatNameTag(u){
 function getRankColor(r){return({Rookie:"var(--rank-rookie)",Junior:"var(--rank-junior)",Senior:"var(--rank-senior)",Pro:"var(--rank-pro)",Master:"var(--rank-master)",Mythical:"var(--rank-mythical)",Enthernal:"var(--rank-enthernal)","Nova Prix":"var(--rank-nova)"})[r]||"#fff"}
 
 // ── NAV ──
-window.switchPage = function(page,el) {
+window.switchPage = function(page) {
   document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
   document.getElementById("page-"+page).classList.remove("hidden");
-  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
-  if(el)el.classList.add("active");
+  document.querySelectorAll(".sb-item").forEach(n=>n.classList.toggle("active",n.dataset.p===page));
+  closeSidebar(); window.scrollTo(0,0);
   if(page==="vault"){exitVault();resetVaultSearch();}
   if(page==="sosial")closeSosial();
+  if(page==="rank")renderRankPage();
+  if(page==="leaderboard")renderLeaderboard();
 }
 
 // ── VAULT ──
@@ -1876,7 +1977,7 @@ function renderPremiumQuotaCard() {
     const used = currentUser.premiumUsedToday||0;
     const bonus = currentUser.bonusQuota||0;
     const pct = Math.min(100, Math.round((used/3)*100));
-    box.innerHTML = `<div class="pq-row"><i class="fa-solid fa-key" style="color:var(--orange)"></i><div style="flex:1"><div class="pq-title">Key Premium: ${used}/3 hari ini${bonus>0?` + ${bonus} bonus`:''}</div><div class="pq-bar"><div class="pq-bar-fill" style="width:${pct}%"></div></div><div class="pq-sub">${totalKey} script premium tersedia · <span style="color:var(--text);text-decoration:underline;cursor:pointer" onclick="switchPage('store',document.querySelectorAll('.nav-item')[3])">Upgrade</span></div></div></div>`;
+    box.innerHTML = `<div class="pq-row"><i class="fa-solid fa-key" style="color:var(--orange)"></i><div style="flex:1"><div class="pq-title">Key Premium: ${used}/3 hari ini${bonus>0?` + ${bonus} bonus`:''}</div><div class="pq-bar"><div class="pq-bar-fill" style="width:${pct}%"></div></div><div class="pq-sub">${totalKey} script premium tersedia · <span style="color:var(--text);text-decoration:underline;cursor:pointer" onclick="openAccPanel('redeem')">Redeem</span></div></div></div>`;
   }
 }
 
@@ -1916,6 +2017,7 @@ window.handleSearch = function(q) {
   res.innerHTML=`<div class="grid-sc">${[1,2,3,4].map(()=>`<div class="skeleton" style="height:140px"></div>`).join("")}</div>`;
   searchTO=setTimeout(async()=>{
     const data=await fetchRS("/search","?q="+encodeURIComponent(q)+"&index=scripts&limit=12");
+    if(data?.scripts?.length) addExp(2,"search");
     if(data?.scripts?.length) res.innerHTML=`<div class="grid-sc">${data.scripts.map(s=>createCardV(s)).join("")}</div>`;
     else res.innerHTML=`<div class="empty-state"><i class="fa-solid fa-box-open"></i><h3>Tidak Ditemukan</h3><p>Coba kata kunci lain</p></div>`;
   },500);
@@ -1997,29 +2099,32 @@ window.closeSosial = function() {
   document.getElementById("page-private-chat").classList.add("hidden");
   if(globalChatListener){globalChatListener();globalChatListener=null;}
 }
+let chatSeen=new Set();
 function listenGlobalChat() {
+  chatSeen=new Set();
   const q2=query(ref(db,"chats/global"),orderByChild("ts"),limitToLast(50));
   globalChatListener=onValue(q2,snap=>{
     const wrap=document.getElementById("global-messages");
     if(!snap.exists()){wrap.innerHTML=`<div class="chat-empty"><i class="fa-regular fa-comment-dots"></i><p>Jadilah yang pertama chat!</p></div>`;return;}
     const msgs=[];snap.forEach(c=>msgs.push({id:c.key,...c.val()}));
+    const first=chatSeen.size===0;
     wrap.innerHTML=msgs.map(msg=>{
       const isMe=msg.uid===currentUser?.id;
+      const fresh=!first&&!chatSeen.has(msg.id); chatSeen.add(msg.id);
       const t=msg.ts?new Date(msg.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):"--:--";
-      return`<div class="chat-msg ${isMe?"outgoing":"incoming"}${msg.bot?" bot":""}">${!isMe?`<div class="msg-name">${escapeHtml(msg.name||"User")}${msg.bot?' <span class="bot-tag">BOT</span>':''}</div>`:""}<div>${escapeHtml(msg.text)}</div><div class="msg-time">${t}</div></div>`;
+      const u={username:msg.name||"User",rank:msg.rank,access:msg.access,id:msg.uid,vp:msg.vp};
+      return`<div class="chat-msg ${isMe?"outgoing":"incoming"}${msg.bot?" bot":""}${fresh?" new":""}">${!isMe?`<div class="msg-name">${msg.bot?escapeHtml(msg.name||"Bot")+' <span class="bot-tag">BOT</span>':nameHTML(u)}</div>`:""}<div>${escapeHtml(msg.text)}</div><div class="msg-time">${t}</div></div>`;
     }).join("");
-    wrap.scrollTop=wrap.scrollHeight;
-  });
-  // Online count
+    requestAnimationFrame(()=>{wrap.scrollTop=wrap.scrollHeight;});
+  },err=>{ showToast("Gagal memuat chat: "+err.message,"error"); });
   onValue(query(ref(db,"online"),limitToLast(100)),s=>{
     document.getElementById("online-count").textContent=(s.size||1)+" online";
   });
-  // Mark online
   if(currentUser){set(ref(db,"online/"+currentUser.id),{name:currentUser.username,ts:Date.now()});}
 }
-let lastBot=0;
+let lastBot=0, sending=false;
 window.sendGlobalChat = async function() {
-  if(!currentUser) return;
+  if(!currentUser||sending) return;
   const inp=document.getElementById("global-chat-input");
   const txt=inp.value.trim();
   if(!txt)return;
@@ -2028,15 +2133,17 @@ window.sendGlobalChat = async function() {
     try{ const mu=(await get(ref(db,'users/'+currentUser.id+'/mutedUntil'))).val();
       if(mu&&mu>Date.now()) return showToast("Kamu di-mute sampai "+new Date(mu).toLocaleString('id-ID'),"error"); }catch(e){}
   }
-  inp.value="";
+  sending=true; inp.value="";
   try{
-    await push(ref(db,"chats/global"),{uid:currentUser.id,name:currentUser.username,text:txt,ts:Date.now()});
+    await push(ref(db,"chats/global"),{uid:currentUser.id,name:currentUser.username,rank:currentUser.rank||"Rookie",access:currentUser.access||"Standar",vp:currentUser.vp||0,text:txt,ts:Date.now()});
+    addExp(3,"chat");
     if(botCfg.enabled&&Date.now()-lastBot>8000){
       const low=txt.toLowerCase();
       const hit=Object.values(botCfg.rules||{}).find(r=>r.k&&low.includes(String(r.k).toLowerCase()));
       if(hit){lastBot=Date.now();await push(ref(db,"chats/global"),{uid:"bot",name:botCfg.name||"Yumzz Bot",text:hit.r,ts:Date.now()+1,bot:true});}
     }
-  }catch(e){showToast("Gagal kirim pesan","error");}
+  }catch(e){ inp.value=txt; showToast("Gagal kirim: "+(e.message||"periksa koneksi"),"error"); }
+  sending=false;
 }
 document.getElementById("global-chat-input").addEventListener("keydown",e=>{if(e.key==="Enter")window.sendGlobalChat();});
 
@@ -2110,161 +2217,6 @@ window.Admin={
   addManualScript:async(title,game,code,isKey)=>{await push(ref(db,'manual_scripts'),{title,game,code,isKey,createdAt:Date.now()});}
 };
 
-// ══════════════════════════ STORE ══════════════════════════
-window.switchStoreTab = function(tab) {
-  document.querySelectorAll('.tab-store-btn').forEach(b=>b.classList.remove('active'));
-  const btn = document.querySelector(`[onclick="switchStoreTab('${tab}')"]`);
-  if(btn) btn.classList.add('active');
-  ['role','quota','riwayat'].forEach(t=>document.getElementById('store-'+t+'-view').classList.toggle('hidden', t!==tab));
-  if(tab==='riwayat') loadRiwayat();
-}
-window.pilihRole = function(role) {
-  currentRoleSelected = role;
-  document.getElementById('selected-role-text').textContent = role;
-  document.getElementById('role-modal').classList.remove('active');
-  document.getElementById('waktu-container').style.display = 'block';
-  renderWaktu(role);
-}
-function renderWaktu(role) {
-  const grid = document.getElementById('waktu-grid');
-  const data = role==='VIP'
-    ? [{durasi:'1 Hari',harga:1000},{durasi:'7 Hari',harga:3000},{durasi:'30 Hari',harga:8000},{durasi:'Permanent',harga:15000}]
-    : [{durasi:'1 Hari',harga:2000},{durasi:'7 Hari',harga:5000},{durasi:'30 Hari',harga:10000,coret:12000},{durasi:'Permanent',harga:25000}];
-  grid.innerHTML = data.map(d=>`
-    <div class="waktu-card" onclick="pilihWaktu(this,'${d.durasi}',${d.harga})">
-      <div class="durasi">${d.durasi}</div>
-      ${d.coret?`<div class="harga-coret">Rp ${d.coret.toLocaleString('id-ID')}</div>`:''}
-      <div class="harga">Rp ${d.harga.toLocaleString('id-ID')}</div>
-    </div>`).join("");
-}
-window.pilihWaktu = function(el, durasi, harga) {
-  document.querySelectorAll('.waktu-card').forEach(c=>c.classList.remove('active'));
-  el.classList.add('active');
-  currentWaktuSelected = durasi;
-  currentHargaSelected = harga;
-}
-let currentPurchaseIntent = null; // 'role' | 'bonusKey'
-
-// Fungsi umum pembuatan transaksi QRIS. Dipakai utk beli Role maupun Bonus Key.
-async function createQrisTransaction(amount, purchaseMeta) {
-  if(!currentUser) return showToast("Login dulu","error");
-  showToast("Membuat QRIS...","info");
-  const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(), 10000);
-  try{
-    const res = await fetch("https://myqris.biz.id/api/deposit/create", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-api-key": MYQRIS_KEY },
-      body: JSON.stringify({ amount, payment_type: "qris" }),
-      signal: controller.signal
-    });
-    clearTimeout(timeout);
-    const data = await res.json();
-    if(data.status === "success" || data.id || data.data?.id) {
-      currentTRX = data.id || data.data?.id;
-      document.getElementById('qris-id').textContent = currentTRX;
-      document.getElementById('qris-img').src = data.qr_url || data.data?.qr_url || "";
-      document.getElementById('qris-modal').classList.add('active');
-      qrisCountdown = 300;
-      clearInterval(qrisTimer);
-      qrisTimer = setInterval(()=>{
-        qrisCountdown--;
-        const m=String(Math.floor(qrisCountdown/60)).padStart(2,'0');
-        const s=String(qrisCountdown%60).padStart(2,'0');
-        document.getElementById('qris-timer').textContent = `${m}:${s}`;
-        if(qrisCountdown<=0){ clearInterval(qrisTimer); showToast("QRIS expired","error"); window.batalQRIS(); }
-      },1000);
-      clearInterval(pollingTimer);
-      pollingTimer = setInterval(window.cekStatusQRIS, 5000);
-      // Catat transaksi pending di riwayat
-      await push(ref(db,'purchases/'+currentUser.id),{...purchaseMeta,trx:currentTRX,harga:amount,status:'pending',ts:Date.now()});
-    } else {
-      showToast("Gagal buat QRIS: "+(data.message||"Response tidak dikenali"),"error");
-      console.error("QRIS create response:", data);
-    }
-  }catch(e){
-    clearTimeout(timeout);
-    // Penyebab paling umum: API myqris.biz.id tidak mengizinkan request
-    // lintas-origin (CORS) dari halaman statis seperti ini, atau endpoint sedang down.
-    // Ini tidak bisa diperbaiki dari sisi HTML/JS saja — butuh proxy/backend sendiri.
-    showToast("Gagal konek ke gateway QRIS (kemungkinan CORS/API down). Cek console (F12) untuk detail.","error");
-    console.error("QRIS create error:", e);
-  }
-}
-
-window.lanjutBayar = function() {
-  if(!currentRoleSelected || !currentWaktuSelected) return showToast("Pilih role dan waktu dulu","error");
-  currentPurchaseIntent = 'role';
-  createQrisTransaction(currentHargaSelected, {type:'role', role:currentRoleSelected, durasi:currentWaktuSelected});
-}
-
-window.buyBonusKey = function() {
-  if(!currentUser) return showToast("Login dulu","error");
-  currentPurchaseIntent = 'bonusKey';
-  createQrisTransaction(200, {type:'bonusKey', role:'Bonus Key', durasi:'1x Key Premium'});
-}
-
-window.cekStatusQRIS = async function() {
-  if(!currentTRX) return;
-  try{
-    const res = await fetch("https://myqris.biz.id/api/deposit/status", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-api-key": MYQRIS_KEY },
-      body: JSON.stringify({ id: currentTRX })
-    });
-    const data = await res.json();
-    if(data.status === "success" || data.data?.status === "success") {
-      clearInterval(qrisTimer); clearInterval(pollingTimer);
-      document.getElementById('qris-modal').classList.remove('active');
-      if(currentUser){
-        // Update status riwayat
-        const snap=await get(ref(db,'purchases/'+currentUser.id));
-        if(snap.exists()){
-          const items=snap.val();
-          for(const k in items){ if(items[k].trx===currentTRX){ await update(ref(db,'purchases/'+currentUser.id+'/'+k),{status:'success'}); } }
-        }
-        if(currentPurchaseIntent==='bonusKey'){
-          const newBonus=(currentUser.bonusQuota||0)+1;
-          await update(ref(db,'users/'+currentUser.id),{bonusQuota:newBonus});
-          currentUser.bonusQuota=newBonus;
-          showToast("Pembayaran berhasil! +1 Key Premium ditambahkan.","success");
-          renderPremiumQuotaCard();
-        } else {
-          await update(ref(db,'users/'+currentUser.id),{access:currentRoleSelected});
-          showToast("Pembayaran berhasil! Role ditambahkan.","success");
-          setTimeout(()=>location.reload(), 1500);
-        }
-      }
-    } else {
-      showToast("Pembayaran belum diterima.","info");
-    }
-  }catch(e){
-    showToast("Gagal cek status pembayaran (kemungkinan CORS/API down).","error");
-    console.error("QRIS status error:", e);
-  }
-}
-window.batalQRIS = function() {
-  if(currentTRX){
-    fetch("https://myqris.biz.id/api/cancel", {
-      method:"POST", headers:{"Content-Type":"application/json","x-api-key":MYQRIS_KEY},
-      body:JSON.stringify({trx_id:currentTRX})
-    }).catch(()=>{});
-  }
-  clearInterval(qrisTimer); clearInterval(pollingTimer);
-  document.getElementById('qris-modal').classList.remove('active');
-}
-async function loadRiwayat() {
-  const list = document.getElementById('riwayat-list');
-  if(!currentUser){ list.innerHTML=''; return; }
-  const snap = await get(ref(db,'purchases/'+currentUser.id));
-  if(!snap.exists()){ list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-receipt"></i><h3>Belum Ada Riwayat</h3><p>Transaksi kamu akan muncul di sini.</p></div>'; return; }
-  const items = Object.entries(snap.val()).map(([id,v])=>({id,...v})).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  list.innerHTML = items.map(p=>{
-    const ok = p.status==='success';
-    return `<div class="riwayat-item"><div class="ri-left"><div class="ri-title">${escapeHtml(p.role)} · ${escapeHtml(p.durasi)}</div><div class="ri-date">${new Date(p.ts).toLocaleString('id-ID')}</div></div><span class="ri-status" style="background:${ok?'#001a09':'#1a1400'};color:${ok?'var(--green)':'var(--yellow)'};border:1px solid ${ok?'#00251a':'#4d3b00'}">${ok?'Berhasil':'Pending'}</span></div>`;
-  }).join("");
-}
-
 // ══════════════════════════ REDEEM CODE ══════════════════════════
 window.submitRedeem = async function() {
   if(!currentUser) return showToast("Login dulu","error");
@@ -2290,6 +2242,7 @@ window.submitRedeem = async function() {
     if(d.rank){ upd.rank = d.rank; got.push("Rank "+d.rank); }
     if(d.quota){ const b=(await get(ref(db,'users/'+uid+'/bonusQuota'))).val()||0; upd.bonusQuota=b+d.quota; got.push("+"+d.quota+" kuota"); }
     if(d.resetQuota){ upd.premiumUsedToday = 0; got.push("Kuota direset"); }
+    if(d.exp){ const e0=(await get(ref(db,'users/'+uid+'/exp'))).val()||0, e1=e0+d.exp; upd.exp=e1; if(!d.rank) upd.rank=rankFromExp(e1).n; got.push("+"+d.exp+" EXP"); }
     if(Object.keys(upd).length) await update(ref(db,'users/'+uid), upd);
     showToast("Berhasil: "+(got.join(", ")||"kode ditukar"),"success");
     inp.value='';
@@ -2353,6 +2306,7 @@ window.adminSetAccess = async function(uid) {
   const row=document.querySelector(`[data-uid="${uid}"]`);
   await Admin.setAccess(uid,row.querySelector('.sa').value);
   await Admin.setRank(uid,row.querySelector('.sr').value);
+  await update(ref(db,'users/'+uid),{exp:rankMin(row.querySelector('.sr').value)});
   showToast("Role & rank diupdate","success"); renderAdminUsers();
 }
 window.adminToggleBan = async function(uid, current) {
@@ -2385,7 +2339,7 @@ window.adminAddExecutor = async function() {
 const LV={MODERATOR:1,ADMIN:2,OWNER:3};
 const ACCESS_LIST=["Standar","Premium","VIP","VVIP","VVIP+","MODERATOR","ADMIN","OWNER"];
 const RANK_LIST=["Rookie","Junior","Senior","Pro","Master","Mythical","Enthernal","Nova Prix"];
-const TABS=[{id:'chat',t:'Chat',i:'comments',lv:1},{id:'user',t:'User',i:'users',lv:1},{id:'bot',t:'Bot',i:'robot',lv:2},{id:'exec',t:'Executor',i:'bolt',lv:2},{id:'code',t:'Kode',i:'ticket',lv:3},{id:'blog',t:'Blog',i:'newspaper',lv:3},{id:'bc',t:'Siaran',i:'bullhorn',lv:3}];
+const TABS=[{id:'chat',t:'Chat',i:'comments',lv:1},{id:'user',t:'User',i:'users',lv:1},{id:'bot',t:'Bot',i:'robot',lv:2},{id:'exec',t:'Executor',i:'bolt',lv:2},{id:'code',t:'Kode',i:'ticket',lv:3},{id:'blog',t:'Blog',i:'newspaper',lv:3},{id:'bc',t:'Siaran',i:'bullhorn',lv:3},{id:'season',t:'Season',i:'flag-checkered',lv:3}];
 let staffTab='chat', staffUsers={}, chatLocked=false, botCfg={enabled:false,name:'Yumzz Bot',rules:{}};
 const gid=id=>document.getElementById(id);
 const myLv=()=>LV[currentUser?.access]||0;
@@ -2425,7 +2379,7 @@ window.staffGo=function(id){
   staffTab=id;
   document.querySelectorAll('.stab').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
   document.querySelectorAll('.st-sec').forEach(s=>s.classList.toggle('hidden',s.id!=='st-'+id));
-  ({chat:stChat,user:renderAdminUsers,bot:stBot,exec:()=>{},code:stCodes,blog:stBlogs,bc:stBc})[id]();
+  ({chat:stChat,user:renderAdminUsers,bot:stBot,exec:()=>{},code:stCodes,blog:stBlogs,bc:stBc,season:stSeason})[id]();
 };
 
 // ---- Chat ----
@@ -2472,7 +2426,7 @@ window.stBotSay=async()=>{ if(!need(2)) return; const t=gid('st-bot-say').value.
   await push(ref(db,'chats/global'),{uid:'bot',name:botCfg.name||'Yumzz Bot',text:t,ts:Date.now(),bot:true}); gid('st-bot-say').value=''; showToast('Terkirim sebagai bot','success'); };
 
 // ---- Kode redeem ----
-const codeSummary=c=>{const a=[];if(c.role)a.push(c.role+(c.days?' '+c.days+' hari':' permanen'));if(c.rank)a.push('Rank '+c.rank);if(c.quota)a.push('+'+c.quota+' kuota');if(c.resetQuota)a.push('Reset kuota');return a.join(' · ')||'—';};
+const codeSummary=c=>{const a=[];if(c.role)a.push(c.role+(c.days?' '+c.days+' hari':' permanen'));if(c.rank)a.push('Rank '+c.rank);if(c.quota)a.push('+'+c.quota+' kuota');if(c.exp)a.push('+'+c.exp+' EXP');if(c.resetQuota)a.push('Reset kuota');return a.join(' · ')||'—';};
 window.stGenCode=()=>{ const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s='YUMZZ-'; for(let i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; gid('code-text').value=s; };
 async function stCodes(){
   if(!need(3)) return;
@@ -2488,13 +2442,13 @@ window.stCreateCode=async()=>{
   if(!need(3)) return;
   const code=(gid('code-text').value.trim().toUpperCase()||'').replace(/[.#$\[\]\/\s]/g,'');
   if(!code) return showToast('Isi atau generate kode dulu','error');
-  const role=gid('code-role').value, rank=gid('code-rank').value, days=parseInt(gid('code-days').value)||0, quota=parseInt(gid('code-quota').value)||0, uses=Math.max(1,parseInt(gid('code-uses').value)||1), reset=gid('code-reset').classList.contains('on');
-  if(!role&&!rank&&!quota&&!reset) return showToast('Pilih minimal satu hadiah (role/rank/kuota/reset)','error');
+  const role=gid('code-role').value, rank=gid('code-rank').value, days=parseInt(gid('code-days').value)||0, quota=parseInt(gid('code-quota').value)||0, exp=parseInt(gid('code-exp').value)||0, uses=Math.max(1,parseInt(gid('code-uses').value)||1), reset=gid('code-reset').classList.contains('on');
+  if(!role&&!rank&&!quota&&!reset&&!exp) return showToast('Pilih minimal satu hadiah (role/rank/kuota/EXP/reset)','error');
   if((await get(ref(db,'redeem_codes/'+code))).exists()) return showToast('Kode sudah ada','error');
   const p={createdAt:Date.now(),createdBy:currentUser.username,usesLeft:uses,maxUses:uses};
-  if(role){p.role=role; if(days)p.days=days;} if(rank)p.rank=rank; if(quota)p.quota=quota; if(reset)p.resetQuota=true;
+  if(role){p.role=role; if(days)p.days=days;} if(rank)p.rank=rank; if(quota)p.quota=quota; if(exp)p.exp=exp; if(reset)p.resetQuota=true;
   await set(ref(db,'redeem_codes/'+code),p); showToast('Kode '+code+' dibuat','success');
-  ['code-text','code-days','code-quota','code-uses'].forEach(i=>gid(i).value=''); gid('code-reset').classList.remove('on'); stCodes();
+  ['code-text','code-days','code-quota','code-exp','code-uses'].forEach(i=>gid(i).value=''); gid('code-reset').classList.remove('on'); stCodes();
 };
 window.stDelCode=async k=>{ if(!need(3)) return; if(!await showConfirm('Hapus Kode','Kode '+k+' akan dihapus.','Hapus',true)) return; await remove(ref(db,'redeem_codes/'+k)); stCodes(); };
 
@@ -2524,6 +2478,216 @@ window.stBcSend=async()=>{ if(!need(3)) return;
   await set(ref(db,'settings/broadcast'),{id:Date.now().toString(36),title,text,ts:Date.now(),by:currentUser.username});
   gid('bc-title').value='';gid('bc-text').value=''; showToast('Siaran terkirim','success'); stBc(); };
 window.stBcRetract=async()=>{ if(!need(3)) return; await remove(ref(db,'settings/broadcast')); showToast('Siaran ditarik','info'); stBc(); };
+
+// ══════════════════════════ RANK, EXP, SIDEBAR, SEASON ══════════════════════════
+const RANKS=[
+ {n:'Rookie',min:0,c:'#9a9a9a',i:'user',perks:['Username abu-abu','Tanpa efek khusus']},
+ {n:'Junior',min:100,c:'#22c55e',i:'seedling',perks:['Username hijau','Badge Junior']},
+ {n:'Senior',min:350,c:'#22c55e',i:'shield-halved',perks:['Username hijau','Badge Senior','Border avatar hijau']},
+ {n:'Pro',min:800,c:'#3b82f6',i:'bolt',perks:['Username biru','Badge Pro','Border avatar biru']},
+ {n:'Master',min:1600,c:'#f97316',i:'fire',perks:['Username oranye','Badge Master','Border oranye + api di belakang avatar']},
+ {n:'Mythical',min:3000,c:'#a855f7',i:'dragon',perks:['Username ungu','Badge Mythical','Border ungu glow + tanduk']},
+ {n:'Enthernal',min:5500,c:'#ef4444',i:'crown',perks:['Username merah','Badge Enthernal','Border merah menyala + mahkota']},
+ {n:'Nova Prix',min:9000,c:'#e879f9',i:'star',perks:['Username rainbow bergerak','Badge Nova Prix','Border rainbow + cincin Saturnus 3D']}
+];
+const rankSlug=n=>n==='Nova Prix'?'nova':String(n||'Rookie').toLowerCase();
+const rankIdx=n=>Math.max(0,RANKS.findIndex(r=>r.n===n));
+const rankInfo=n=>RANKS[rankIdx(n)];
+const rankMin=n=>rankInfo(n).min;
+const rankFromExp=e=>{let r=RANKS[0];for(const x of RANKS) if((e||0)>=x.min) r=x;return r;};
+let topIds=[], seasonN=1, seasonCfg=null, soTimer=null, soActive=null, staffTry=false;
+const topIdx=id=>topIds.indexOf(id);
+const nf=n=>(n||0).toLocaleString('id-ID');
+
+function badgesHTML(u){
+  let h=''; const ti=u.id?topIdx(u.id):-1;
+  if(ti>-1&&ti<3) h+=`<span class="bdg top t${ti+1}"><i class="fa-solid fa-chart-simple"></i>#${ti+1}</span>`;
+  const ri=rankIdx(u.rank);
+  if(ri>=1) h+=`<span class="bdg rk-${rankSlug(u.rank)}"><i class="fa-solid fa-${RANKS[ri].i}"></i>${RANKS[ri].n}</span>`;
+  if(u.vp>0) h+=`<span class="bdg vp">[VP~${u.vp}]</span>`;
+  return h;
+}
+const nameHTML=u=>formatNameTag(u)+badgesHTML(u);
+function fxHTML(rank){
+  switch(rankSlug(rank)){
+    case 'master': return '<span class="av-fx"><i class="fa-solid fa-fire fl l"></i><i class="fa-solid fa-fire fl r"></i><i class="fa-solid fa-fire fl c"></i></span>';
+    case 'mythical': return '<span class="av-fx"><i class="horn l"></i><i class="horn r"></i></span>';
+    case 'enthernal': return '<span class="av-fx"><i class="fa-solid fa-crown crown"></i></span>';
+    case 'nova': return '<span class="av-fx"><i class="ring b"></i><i class="ring f"></i></span>';
+    default: return '';
+  }
+}
+const avSrc=u=>u.pfp||`https://ui-avatars.com/api/?name=${encodeURIComponent(u.username||'U')}&background=111&color=fff&size=96`;
+function avatarHTML(u,size=44){ return `<span class="av rk-${rankSlug(u.rank)}" style="--s:${size}px">${fxHTML(u.rank)}<img src="${escapeHtml(avSrc(u))}" alt="" onerror="this.src='https://ui-avatars.com/api/?name=U&background=111&color=fff'"></span>`; }
+function applyAv(id,u){
+  const el=gid(id); if(!el) return;
+  el.className='av rk-'+rankSlug(u.rank); el.style.setProperty('--s',(el.dataset.size||48)+'px');
+  el.querySelectorAll('.av-fx').forEach(x=>x.remove()); el.insertAdjacentHTML('afterbegin',fxHTML(u.rank));
+}
+
+function refreshUserUI(){
+  const u=currentUser; if(!u) return;
+  u.id=u.id||localStorage.getItem('yv_session');
+  const pf=avSrc(u);
+  gid('home-name').innerHTML=nameHTML(u); gid('acc-name').innerHTML=nameHTML(u);
+  gid('sb-name').innerHTML=nameHTML(u);
+  gid('sb-sub').textContent=u.rank+' · '+nf(u.exp)+' EXP';
+  ['home-pfp','acc-pfp','sb-pfp'].forEach(i=>{const e=gid(i); if(e) e.src=pf;});
+  applyAv('home-av',u); applyAv('acc-av',u); applyAv('sb-av',u);
+  const ri=rankInfo(u.rank); gid('stat-rank').textContent=ri.n; gid('stat-rank').style.color=ri.c; gid('stat-exp').textContent=nf(u.exp)+' EXP';
+  const ico=gid('stat-rank-ico'); ico.innerHTML=`<i class="fa-solid fa-${ri.i}" style="color:${ri.c}"></i>`; ico.style.borderColor=ri.c+'66';
+  const rk=gid('acc-rank-badge'); rk.textContent=ri.n; rk.style.color=ri.c; rk.style.borderColor=ri.c+'66';
+}
+async function afterLogin(){
+  const u=currentUser, uid=localStorage.getItem('yv_session'); u.id=uid;
+  const fix={};
+  if(u.exp===undefined){ u.exp=rankMin(u.rank); fix.exp=u.exp; }
+  const rr=rankFromExp(u.exp).n;
+  if(RANKS.some(r=>r.n===u.rank)&&rr!==u.rank){ u.rank=rr; fix.rank=rr; }
+  if(Object.keys(fix).length) update(ref(db,'users/'+uid),fix).catch(()=>{});
+  refreshUserUI(); applySeason();
+  await refreshTop(); refreshUserUI(); setInterval(()=>refreshTop().then(refreshUserUI),90000);
+  if(document.getElementById('page-rank')&&!gid('page-rank').classList.contains('hidden')) renderRankPage();
+}
+
+// ---- EXP ----
+const EXP_CD={chat:15000,search:8000}; const expLast={};
+async function addExp(amount,key){
+  if(!currentUser||!currentUser.id) return;
+  if(key){ if(Date.now()-(expLast[key]||0)<EXP_CD[key]) return; expLast[key]=Date.now(); }
+  try{
+    const tx=await runTransaction(ref(db,'users/'+currentUser.id+'/exp'),c=>(c||0)+amount);
+    const exp=tx.snapshot.val(); currentUser.exp=exp;
+    const nr=rankFromExp(exp).n;
+    if(nr!==currentUser.rank){
+      const up=rankIdx(nr)>rankIdx(currentUser.rank); currentUser.rank=nr;
+      await update(ref(db,'users/'+currentUser.id),{rank:nr});
+      if(up) sxOpen({icon:rankInfo(nr).i,title:'Naik Pangkat!',text:'Selamat, kamu sekarang '+nr+'. Cek benefit barumu di halaman Rank.',ok:'Keren'});
+    }
+    refreshUserUI();
+  }catch(e){}
+}
+
+// ---- Top 3 / Leaderboard ----
+async function fetchTop(n=10){
+  const sn=await get(query(ref(db,'users'),orderByChild('exp'),limitToLast(n)));
+  const a=[]; sn.forEach(c=>{const v=c.val(); if((v.exp||0)>0) a.push({id:c.key,username:v.username,pfp:v.pfp,rank:v.rank,exp:v.exp||0,vp:v.vp||0,access:v.access});});
+  return a.reverse();
+}
+async function refreshTop(){ try{ topIds=(await fetchTop(3)).map(x=>x.id); }catch(e){} }
+async function renderLeaderboard(){
+  const box=gid('lb-body'); gid('lb-season').textContent='Season '+seasonN;
+  box.innerHTML='<div class="skel" style="margin:16px;height:220px"></div>';
+  let list=[]; try{ list=await fetchTop(10); topIds=list.slice(0,3).map(x=>x.id); }catch(e){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Gagal memuat</h3></div>'; return; }
+  if(!list.length){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-trophy"></i><h3>Belum ada peringkat</h3><p>Chat, cari script, atau redeem kode untuk dapat EXP.</p></div>'; return; }
+  const pod=(u,pos,size)=>u?`<div class="pod-col p${pos}">${pos===1?'<i class="fa-solid fa-trophy pod-trophy"></i>':''}${avatarHTML(u,size)}<div class="nm">${nameHTML(u)}</div><div class="xp">${nf(u.exp)} EXP</div><div class="pod-block">${pos}</div></div>`:'<div class="pod-col"></div>';
+  const rows=list.slice(3).map((u,i)=>`<div class="lb-row${u.id===currentUser?.id?' me':''}" style="animation-delay:${i*.05}s"><div class="pos">${i+4}</div>${avatarHTML(u,38)}<div class="mid">${nameHTML(u)}</div><div class="xp">${nf(u.exp)}<small>EXP</small></div></div>`).join('');
+  box.innerHTML=`<div class="pod">${pod(list[1],2,58)}${pod(list[0],1,76)}${pod(list[2],3,58)}</div><div class="lb-list">${rows}</div>`;
+}
+
+// ---- Halaman Rank ----
+function renderRankPage(){
+  const u=currentUser; if(!u) return;
+  const ri=rankInfo(u.rank), idx=rankIdx(u.rank), next=RANKS[idx+1], exp=u.exp||0;
+  const pct=next?Math.min(100,Math.round((exp-ri.min)/(next.min-ri.min)*100)):100;
+  const hero=`<div class="rk-hero">${avatarHTML(u,84).replace('class="av','class="av')}<div class="nm">${nameHTML(u)}</div>
+    <div class="xp-wrap" style="--c:${ri.c}"><div class="xp-row"><span><i class="fa-solid fa-${ri.i}" style="color:${ri.c}"></i> ${ri.n}</span><span>${next?nf(exp)+' / '+nf(next.min)+' EXP':nf(exp)+' EXP · MAX'}</span></div>
+    <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+    <div class="xp-row" style="margin:8px 0 0"><span>${next?('Menuju '+next.n):'Rank tertinggi'}</span><span>${pct}%</span></div></div></div>`;
+  const earn=`<div class="section-header"><h3><i class="fa-solid fa-bolt" style="color:var(--yellow)"></i> Cara Dapat EXP</h3></div>
+    <div class="rk-earn"><div><i class="fa-solid fa-comments"></i>Global Chat<b>+3 EXP</b>tiap 15 dtk</div><div><i class="fa-solid fa-magnifying-glass"></i>Cari Script<b>+2 EXP</b>tiap 8 dtk</div><div><i class="fa-solid fa-ticket"></i>Redeem Code<b>Bonus</b>dari admin</div></div>`;
+  const cards=RANKS.map((r,i)=>{
+    const st=i<idx?'':i===idx?' cur':' lock';
+    const demo={username:'Contoh',rank:r.n};
+    return `<div class="rk-card${st}" style="animation-delay:${i*.05}s"><div class="rk-top">${avatarHTML(demo,44)}<div class="meta"><div>${nameHTML(demo)}</div><div class="rk-min">${r.min?nf(r.min)+' EXP':'Awal'}${i===idx?' · <b style="color:'+r.c+'">Rank kamu</b>':''}</div></div><i class="fa-solid fa-${i>idx?'lock':'circle-check'}" style="color:${i>idx?'var(--muted)':'var(--green)'}"></i></div>
+      <ul>${r.perks.map(p=>`<li><i class="fa-solid fa-check"></i>${p}</li>`).join('')}</ul></div>`;}).join('');
+  const vp=`<div class="rk-card"><div style="display:flex;gap:12px;align-items:center"><span class="bdg vp" style="margin:0">[VP~${u.vp||0}]</span><div style="font-size:12px;color:#bbb;line-height:1.5">Badge spesial untuk user yang pernah mencapai Nova Prix. Bertambah setiap season. Semua badge bisa ditumpuk.</div></div></div>`;
+  gid('rank-body').innerHTML=hero+earn+`<div class="section-header"><h3><i class="fa-solid fa-medal"></i> Benefit Rank</h3></div>`+cards+`<div class="section-header"><h3><i class="fa-solid fa-star"></i> Badge Spesial</h3></div>`+vp;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=gid('xp-fill'); if(f) f.style.width=pct+'%';}));
+}
+
+// ---- Sidebar ----
+window.toggleSidebar=()=>{ gid('sidebar').classList.toggle('open'); gid('sb-overlay').classList.toggle('open'); };
+window.closeSidebar=()=>{ gid('sidebar').classList.remove('open'); gid('sb-overlay').classList.remove('open'); };
+
+// ---- Season ----
+const SEASON_TPL={
+  info:()=>`Season ${seasonN} akan segera berakhir. Semua rank, EXP, dan Global Chat akan direset. Selesaikan progres kamu sebelum reset dimulai!`,
+  prep:()=>`Persiapan reset Season ${seasonN}: rank, EXP, dan Global Chat akan direset sebentar lagi.`,
+  soon:()=>`Season ${seasonN} sedang direset. Aplikasi ditutup sementara, silakan kembali beberapa saat lagi.`
+};
+const isStaffUp=()=>currentUser&&(currentUser.access==='ADMIN'||currentUser.access==='OWNER');
+function showSeasonOverlay(title,text,o){
+  gid('so-title').textContent=title; gid('so-text').textContent=text;
+  const c=gid('so-count'); c.classList.toggle('hidden',!o.countdown);
+  gid('so-staff').classList.toggle('hidden',!o.staffBtn);
+  gid('season-overlay').classList.remove('hidden'); clearInterval(soTimer);
+  if(o.countdown){ let t=o.countdown; const tick=()=>{ c.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); if(t--<=0) hideSeasonOverlay(); }; tick(); soTimer=setInterval(tick,1000); }
+}
+function hideSeasonOverlay(){ clearInterval(soTimer); gid('season-overlay').classList.add('hidden'); }
+window.seasonStaffTry=()=>{ staffTry=true; hideSeasonOverlay(); };
+function applySeason(){
+  const c=seasonCfg, top=gid('sbar-top'), bot=gid('sbar-bottom');
+  top.classList.add('hidden'); bot.classList.add('hidden'); document.body.classList.remove('has-sbar');
+  if(!c||!c.on){ soActive=null; hideSeasonOverlay(); return; }
+  const text=c.text||SEASON_TPL[c.type||'info']();
+  if(c.type==='prep'){
+    soActive=null; hideSeasonOverlay();
+    const h=`<i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(text)}`; top.innerHTML=h; bot.innerHTML=h;
+    top.classList.remove('hidden'); bot.classList.remove('hidden'); document.body.classList.add('has-sbar'); return;
+  }
+  if(isStaffUp()){ soActive=null; hideSeasonOverlay(); return; }
+  if(c.type==='soon'){
+    soActive=null;
+    if(!currentUser&&staffTry){ hideSeasonOverlay(); return; }
+    showSeasonOverlay('Season Segera Dimulai',text,{staffBtn:!currentUser}); return;
+  }
+  const key='yv_so_'+(c.id||'x')+'_'+(currentUser?currentUser.id:'guest');
+  if(soActive===key) return;
+  if(sessionStorage.getItem(key)){ hideSeasonOverlay(); return; }
+  sessionStorage.setItem(key,'1'); soActive=key;
+  showSeasonOverlay('Informasi Season',text,{countdown:60});
+}
+function startSeasonWatcher(){
+  onValue(ref(db,'settings/season'),s=>{
+    seasonN=(s.val()&&s.val().n)||1;
+    const e=gid('stat-season'); if(e) e.textContent='Season '+seasonN;
+    const a=gid('st-season-n'); if(a) a.textContent=seasonN;
+  });
+  onValue(ref(db,'settings/seasonMode'),s=>{ seasonCfg=s.val(); applySeason(); });
+}
+startSeasonWatcher();
+
+async function stSeason(){
+  if(!need(3)) return;
+  const c=(await get(ref(db,'settings/seasonMode'))).val()||{};
+  gid('st-season-n').textContent=seasonN;
+  gid('st-season-on').classList.toggle('on',!!c.on);
+  gid('st-season-type').value=c.type||'info';
+  gid('st-season-text').value=c.text||SEASON_TPL[c.type||'info']();
+}
+window.stSeasonTpl=(onlyIfEmpty)=>{ const t=gid('st-season-type').value; if(onlyIfEmpty===true&&gid('st-season-text').value.trim()&&!Object.values(SEASON_TPL).some(f=>f()===gid('st-season-text').value)) return; gid('st-season-text').value=SEASON_TPL[t](); };
+window.stSeasonApply=async()=>{
+  if(!need(3)) return;
+  const on=gid('st-season-on').classList.contains('on'), type=gid('st-season-type').value, text=gid('st-season-text').value.trim()||SEASON_TPL[type]();
+  await set(ref(db,'settings/seasonMode'),{on,type,text,id:Date.now().toString(36),ts:Date.now(),by:currentUser.username});
+  showToast(on?'Season mode aktif ('+type+')':'Season mode dimatikan','success');
+};
+window.stSeasonNext=async()=>{
+  if(!need(3)) return;
+  if(!await showConfirm('Naikkan Season','Season '+seasonN+' → '+(seasonN+1)+'.\nSemua EXP & rank direset ke Rookie dan Global Chat dihapus. User Nova Prix mendapat badge VP. Tidak bisa dibatalkan.','Reset Semua',true)) return;
+  try{
+    const all=(await get(ref(db,'users'))).val()||{}, upd={};
+    for(const [id,u] of Object.entries(all)){
+      upd[id+'/exp']=0; upd[id+'/rank']='Rookie';
+      if((u.exp||0)>=RANKS[7].min||u.rank==='Nova Prix') upd[id+'/vp']=(u.vp||0)+1;
+    }
+    await update(ref(db,'users'),upd);
+    await remove(ref(db,'chats/global'));
+    await set(ref(db,'settings/season'),{n:seasonN+1,ts:Date.now()});
+    showToast('Season '+(seasonN+1)+' dimulai. Semua user direset','success');
+  }catch(e){ showToast('Gagal: '+e.message,'error'); }
+};
 
 // ── RIPPLE TOMBOL ──
 document.addEventListener('click',e=>{
