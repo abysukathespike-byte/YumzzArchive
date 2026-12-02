@@ -1,381 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YumzzBypass | Delta Bypasser Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Yumzz Bypass · Coming Soon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-  
-  const firebaseConfig = {
-    apiKey: "AIzaSyB8hulLpdcMXZDYBo_zfbykrECG_kme3cM",
-    authDomain: "yummyproject-3f5bb.firebaseapp.com",
-    databaseURL: "https://yummyproject-3f5bb-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "yummyproject-3f5bb",
-    storageBucket: "yummyproject-3f5bb.firebasestorage.app",
-    messagingSenderId: "837891726091",
-    appId: "1:837891726091:web:e915f5278cae6a9aad600e"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-
-  // Expose to window so vanilla script can use them
-  window.__fb = { db, ref, get, set };
-  window.dispatchEvent(new Event('firebaseReady'));
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   :root {
-    --bg-base: #080808;
-    --bg-panel: rgba(18, 18, 18, 0.85);
-    --bg-terminal: #0a0a0a;
-    --border-color: #2a2a2a;
-    --text-main: #ffffff;
-    --text-muted: #6b6b6b;
-    --text-dim: #a0a0a0;
-    --accent: #ffffff;
-    --green: #10b981;
+    --bg: #000;
+    --card: rgba(15, 15, 15, 0.7);
+    --border: #1f1f1f;
+    --border2: #2a2a2a;
+    --text: #fff;
+    --muted: #8a8a8a;
+    --green: #22c55e;
     --red: #ef4444;
-    --yellow: #fbbf24;
-    --font-mono: 'Fira Code', monospace;
     --font-sans: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    scrollbar-width: thin;
-    scrollbar-color: #333 #0a0a0a;
-  }
-  *::-webkit-scrollbar { width: 6px; }
-  *::-webkit-scrollbar-track { background: #0a0a0a; }
-  *::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  
   body {
+    background-color: var(--bg);
+    color: var(--text);
     font-family: var(--font-sans);
-    background-color: var(--bg-base);
-    color: var(--text-main);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     position: relative;
-    overflow-x: hidden;
-    padding: 20px;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
+  /* Background Animasi */
   #network-canvas {
     position: fixed;
-    top: 0; left: 0;
-    width: 100vw; height: 100vh;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: -2;
-    opacity: 0.35;
+    opacity: 0.25;
   }
-
   .bg-overlay {
     position: fixed;
-    top: 0; left: 0;
-    width: 100vw; height: 100vh;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 0%, #000 80%);
     z-index: -1;
-    background: radial-gradient(circle at 50% 50%, transparent 0%, #080808 80%);
     pointer-events: none;
   }
 
   .container {
     width: 100%;
-    max-width: 720px;
-    z-index: 10;
-    animation: fadeUp 0.8s ease-out;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .header {
+    max-width: 520px;
+    padding: 24px;
     text-align: center;
-    margin-bottom: 25px;
+    z-index: 10;
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  .header h1 {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
-    line-height: 1.1;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
   }
-  .header h1 span {
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-  .header .badge {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 5px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--text-dim);
+    font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background: rgba(255,255,255,0.02);
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 24px;
+  }
+  .badge i {
+    color: var(--green);
+    font-size: 0.6rem;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(180deg, #fff 0%, #888 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  /* GLOBAL KEY DISPLAY */
-  .key-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: linear-gradient(90deg, rgba(16,185,129,0.08), rgba(0,0,0,0));
-    border: 1px solid rgba(16,185,129,0.25);
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-bottom: 18px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-  }
-  .key-banner .info-block {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .key-banner .lbl {
-    color: var(--text-muted);
-    font-size: 0.68rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-  .key-banner .val {
-    color: var(--text-main);
-    font-weight: 600;
+  p.subtitle {
     font-size: 0.95rem;
-    letter-spacing: 1px;
-  }
-  .key-banner .val.warn { color: var(--yellow); }
-  .key-banner .val.danger { color: var(--red); }
-  .key-banner .val.ok { color: var(--green); }
-
-  .key-banner .copy-btn {
-    padding: 8px 14px;
-    border: 1px solid var(--border-color);
-    background: rgba(255,255,255,0.03);
-    color: var(--text-main);
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-  }
-  .key-banner .copy-btn:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.3);
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .panel {
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 28px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.03);
+  /* Card - Tombol Utama */
+  .action-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     position: relative;
     overflow: hidden;
   }
-  .panel::before {
+  .action-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
   }
 
-  .input-group { margin-bottom: 18px; }
-  .input-group label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-  }
-  .input-wrapper {
-    position: relative;
+  .btn-main {
     display: flex;
     align-items: center;
-  }
-  .input-wrapper .prefix {
-    position: absolute;
-    left: 16px;
-    font-family: var(--font-mono);
-    color: var(--green);
-    font-size: 0.9rem;
-    user-select: none;
-  }
-  .input-group input {
+    justify-content: center;
+    gap: 10px;
     width: 100%;
-    padding: 15px 16px 15px 40px;
-    background-color: var(--bg-terminal);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    color: var(--text-main);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    transition: all 0.25s ease;
-  }
-  .input-group input:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
-    background-color: #000;
-  }
-  .input-group input::placeholder { color: #444; }
-
-  .btn {
-    width: 100%;
-    padding: 15px;
-    background-color: var(--text-main);
-    color: var(--bg-base);
-    border: none;
-    border-radius: 10px;
+    height: 54px;
+    border-radius: 14px;
+    background-color: var(--text);
+    color: var(--bg);
     font-family: var(--font-sans);
     font-weight: 800;
     font-size: 0.95rem;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     cursor: pointer;
-    transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    text-decoration: none;
   }
-  .btn:hover:not(:disabled) {
+  .btn-main:hover {
     background-color: #e5e5e5;
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
-    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
   }
-  .btn:active:not(:disabled) { transform: translateY(0); }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn .spinner {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    border: 2px solid var(--bg-base);
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn-main:active { transform: translateY(0); }
 
-  /* EXPLANATION BOX */
-  .explain {
-    margin-top: 18px;
-    padding: 14px 16px;
-    border-left: 3px solid var(--green);
-    background: rgba(16,185,129,0.05);
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    line-height: 1.7;
-    color: var(--text-dim);
+  .btn-main i {
+    font-size: 0.85rem;
+    transition: transform 0.3s;
   }
-  .explain strong { color: var(--green); }
-  .explain code {
-    background: rgba(255,255,255,0.05);
-    padding: 1px 6px;
-    border-radius: 4px;
-    color: var(--text-main);
-    font-size: 0.75rem;
-  }
-
-  /* CARBON TERMINAL CONSOLE */
-  .terminal-wrapper {
-    margin-top: 24px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-terminal);
-    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
-    animation: fadeUp 0.5s ease-out;
-  }
-  .terminal-header {
-    background: linear-gradient(180deg, #1a1a1a, #141414);
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border-color);
-  }
-  .terminal-dots { display: flex; gap: 8px; }
-  .terminal-dots span {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-  .dot-red { background: #ff5f56; }
-  .dot-yellow { background: #ffbd2e; }
-  .dot-green { background: #27c93f; }
-  .terminal-title {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .terminal-body {
-    padding: 16px 18px;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    line-height: 1.7;
-    color: var(--text-dim);
-    max-height: 320px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-    word-break: break-all;
-  }
-  .terminal-body .line { margin-bottom: 3px; }
-  .terminal-body .prompt { color: var(--green); user-select: none; }
-  .terminal-body .cmd { color: #fff; }
-  .terminal-body .info { color: #60a5fa; }
-  .terminal-body .success { color: var(--green); }
-  .terminal-body .error { color: var(--red); }
-  .terminal-body .muted { color: var(--text-muted); }
-  .terminal-body .key { color: var(--yellow); }
-
-  .cursor {
-    display: inline-block;
-    width: 8px; height: 14px;
-    background-color: var(--green);
-    animation: blink 1s steps(2, start) infinite;
-    vertical-align: middle;
-    margin-left: 2px;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
+  .btn-main:hover i { transform: translateX(4px); }
 
   .footer {
-    margin-top: 30px;
-    text-align: center;
+    margin-top: 32px;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 1px;
+    font-size: 0.7rem;
+    color: var(--muted);
     line-height: 1.8;
+    letter-spacing: 0.5px;
   }
-  .footer span { color: var(--text-main); font-weight: 600; }
+  .footer b { color: var(--text); font-weight: 700; }
+  .footer .divider { margin: 0 8px; opacity: 0.3; }
 </style>
 </head>
 <body>
@@ -383,78 +191,37 @@
 <canvas id="network-canvas"></canvas>
 <div class="bg-overlay"></div>
 
+<header class="appbar" style="position: absolute; top: 0; left: 0; width: 100%; padding: 16px; display: flex; z-index: 50;">
+  <a href="/" class="back" style="width: 40px; height: 40px; border-radius: 12px; background: var(--card); border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; font-size: 15px; transition: transform .15s, background .2s;">
+    <i class="fa-solid fa-arrow-left"></i>
+  </a>
+</header>
+
 <div class="container">
-  <div class="header">
-    <h1>YUMZZ<span>BYPASS</span></h1>
-    <div class="badge">Delta Link Bypasser v2.0</div>
-  </div>
+  <div class="badge"><i class="fa-solid fa-circle"></i> System Maintenance</div>
+  
+  <h1>Coming Soon.</h1>
+  
+  <p class="subtitle">Kami sedang melakukan riset dan peningkatan sistem untuk performa bypass yang lebih cepat dan stabil.</p>
 
-  <!-- GLOBAL KEY BANNER -->
-  <div class="key-banner">
-    <div class="info-block">
-      <span class="lbl">Global Key</span>
-      <span class="val" id="globalKeyVal">Loading...</span>
-    </div>
-    <div class="info-block">
-      <span class="lbl">Sisa Limit</span>
-      <span class="val" id="globalKeyLimit">-- / 150</span>
-    </div>
-    <button class="copy-btn" onclick="copyGlobalKey()">Copy</button>
-  </div>
-
-  <div class="panel">
-    <div class="input-group">
-      <label>Target URL</label>
-      <div class="input-wrapper">
-        <span class="prefix">&gt;_</span>
-        <input type="text" id="targetUrl" placeholder="https://auth.platorelay.com/a?d=..." autocomplete="off" spellcheck="false">
-      </div>
-    </div>
-    
-    <button class="btn" id="bypassBtn" onclick="executeBypass()">
-      <span id="btnText">Execute Bypass</span>
-    </button>
-
-    <div class="explain">
-      <strong>Apa itu Global Key?</strong><br>
-      Global key adalah token akses kolektif yang dipakai bersama oleh semua pengguna YumzzBypass dalam satu hari.
-      Setiap request bypass akan mengurangi kuota global ini. Kuota di-reset otomatis setiap hari pada
-      <code>00:00 WIB</code> dengan total <code>150 key</code> per hari. Jika kuota habis, tunggu reset berikutnya.
-    </div>
-  </div>
-
-  <div class="terminal-wrapper" id="terminalWrapper">
-    <div class="terminal-header">
-      <div class="terminal-dots">
-        <span class="dot-red"></span>
-        <span class="dot-yellow"></span>
-        <span class="dot-green"></span>
-      </div>
-      <div class="terminal-title">yumzz@bypass: ~/delta</div>
-      <div style="width: 52px;"></div>
-    </div>
-    <div class="terminal-body" id="terminalBody">
-      <div class="line"><span class="muted">[SYSTEM] YumzzBypass Terminal initialized.</span></div>
-      <div class="line"><span class="muted">[SYSTEM] API Endpoint: api.theresav.eu/api/bypass/delta</span></div>
-      <div class="line"><span class="muted">[SYSTEM] Global Key System: ENABLED (150/day)</span></div>
-      <div class="line"><span class="prompt">root@yumzz</span>:<span class="info">~</span>$ <span class="cursor"></span></div>
-    </div>
+  <div class="action-card">
+    <a href="https://wa.me/6283137236898" target="_blank" rel="noopener" class="btn-main">
+      <span>Hubungi Kami</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
   </div>
 
   <div class="footer">
-    Bypass tools by <span>Yummy</span><br>
-    Powered by <span>Blckrosé</span>
+    Bypass tools by <b>Yummy</b><br>
+    Powered by <b>Xdev</b>
   </div>
 </div>
 
 <script>
-  // ==========================================
-  // BACKGROUND NETWORK ANIMATION
-  // ==========================================
   const canvas = document.getElementById('network-canvas');
   const ctx = canvas.getContext('2d');
   let width, height, particles = [];
-  let mouse = { x: null, y: null, radius: 150 };
+  let mouse = { x: null, y: null, radius: 140 };
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -462,6 +229,7 @@
   }
   window.addEventListener('resize', resize);
   resize();
+
   window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
   window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
 
@@ -469,8 +237,8 @@
     constructor() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.4;
-      this.vy = (Math.random() - 0.5) * 0.4;
+      this.vx = (Math.random() - 0.5) * 0.35;
+      this.vy = (Math.random() - 0.5) * 0.35;
       this.radius = Math.random() * 1.5 + 0.5;
     }
     update() {
@@ -499,7 +267,7 @@
 
   function initParticles() {
     particles = [];
-    const count = Math.min(120, Math.floor((width * height) / 15000));
+    const count = Math.min(100, Math.floor((width * height) / 15000));
     for (let i = 0; i < count; i++) particles.push(new Particle());
   }
   initParticles();
@@ -513,11 +281,11 @@
         const dx = particles[i].x - particles[j].x;
         const dy = particles[i].y - particles[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
+        if (dist < 140) {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 * (1 - dist / 130)})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.2 * (1 - dist / 140)})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
@@ -527,223 +295,6 @@
   }
   animate();
   window.addEventListener('resize', initParticles);
-
-  // ==========================================
-  // TERMINAL LOGGER
-  // ==========================================
-  const terminalBody = document.getElementById('terminalBody');
-
-  function log(message, type = 'muted') {
-    const line = document.createElement('div');
-    line.className = 'line';
-    line.innerHTML = `<span class="${type}">${message}</span>`;
-    terminalBody.insertBefore(line, terminalBody.lastElementChild);
-    terminalBody.scrollTop = terminalBody.scrollHeight;
-  }
-
-  function logCommand(cmd) {
-    const line = document.createElement('div');
-    line.className = 'line';
-    line.innerHTML = `<span class="prompt">root@yumzz</span>:<span class="info">~</span>$ <span class="cmd">${cmd}</span>`;
-    terminalBody.insertBefore(line, terminalBody.lastElementChild);
-    terminalBody.scrollTop = terminalBody.scrollHeight;
-  }
-
-  function showCursor() {
-    if (!document.querySelector('.cursor')) {
-      const cursorLine = document.createElement('div');
-      cursorLine.className = 'line';
-      cursorLine.innerHTML = `<span class="prompt">root@yumzz</span>:<span class="info">~</span>$ <span class="cursor"></span>`;
-      terminalBody.appendChild(cursorLine);
-    }
-  }
-
-  // ==========================================
-  // GLOBAL KEY SYSTEM (FIREBASE)
-  // ==========================================
-  const TODAY = () => {
-    const d = new Date();
-    // WIB = UTC+7
-    const wib = new Date(d.getTime() + (7 * 60 * 60 * 1000));
-    return wib.toISOString().split('T')[0];
-  };
-
-  async function fetchOrInitGlobalKey() {
-    // Wait for firebase module to be ready
-    if (!window.__fb) {
-      await new Promise(res => window.addEventListener('firebaseReady', res, { once: true }));
-    }
-    const { db, ref, get, set } = window.__fb;
-    const today = TODAY();
-    const globalRef = ref(db, `global_keys/${today}`);
-
-    try {
-      const snapshot = await get(globalRef);
-      if (snapshot.exists()) {
-        const data = snapshot.val();
-        return {
-          key: data.key || generateKey(),
-          used: data.used || 0,
-          max: 150,
-          date: today
-        };
-      } else {
-        // Initialize new day
-        const newKey = generateKey();
-        const initData = { key: newKey, used: 0, max: 150, date: today, createdAt: Date.now() };
-        await set(globalRef, initData);
-        return { key: newKey, used: 0, max: 150, date: today };
-      }
-    } catch (err) {
-      log(`[!] Firebase error: ${err.message}`, 'error');
-      // Fallback local
-      return { key: 'LOCAL-' + generateKey(), used: 0, max: 150, date: today };
-    }
-  }
-
-  function generateKey() {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let out = 'YUM-';
-    for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    out += '-';
-    for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    out += '-';
-    for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return out;
-  }
-
-  async function incrementUsage() {
-    if (!window.__fb) return;
-    const { db, ref, get, set } = window.__fb;
-    const today = TODAY();
-    const globalRef = ref(db, `global_keys/${today}`);
-    try {
-      const snap = await get(globalRef);
-      if (snap.exists()) {
-        const data = snap.val();
-        data.used = (data.used || 0) + 1;
-        await set(globalRef, data);
-        return data;
-      }
-    } catch (e) {
-      log(`[!] Failed to sync usage: ${e.message}`, 'error');
-    }
-    return null;
-  }
-
-  let globalKeyState = { key: '...', used: 0, max: 150, date: TODAY() };
-
-  function renderGlobalKey() {
-    const keyEl = document.getElementById('globalKeyVal');
-    const limitEl = document.getElementById('globalKeyLimit');
-    const remaining = globalKeyState.max - globalKeyState.used;
-
-    keyEl.textContent = globalKeyState.key;
-    keyEl.className = 'val ' + (remaining <= 0 ? 'danger' : remaining <= 20 ? 'warn' : 'ok');
-    limitEl.textContent = `${remaining} / ${globalKeyState.max}`;
-    limitEl.className = 'val ' + (remaining <= 0 ? 'danger' : remaining <= 20 ? 'warn' : 'ok');
-  }
-
-  function copyGlobalKey() {
-    navigator.clipboard.writeText(globalKeyState.key).then(() => {
-      log('[SYSTEM] Global key copied to clipboard.', 'success');
-    }).catch(() => {
-      log('[!] Failed to copy key.', 'error');
-    });
-  }
-
-  async function refreshGlobalKey() {
-    globalKeyState = await fetchOrInitGlobalKey();
-    renderGlobalKey();
-    log(`[SYSTEM] Global key loaded: ${globalKeyState.key} (${globalKeyState.max - globalKeyState.used}/${globalKeyState.max} remaining)`, 'info');
-  }
-
-  // ==========================================
-  // BYPASS LOGIC
-  // ==========================================
-  async function executeBypass() {
-    const urlInput = document.getElementById('targetUrl').value.trim();
-    const btn = document.getElementById('bypassBtn');
-    const btnText = document.getElementById('btnText');
-
-    if (!urlInput) {
-      log('[!] ERROR: Target URL is empty.', 'error');
-      return;
-    }
-
-    // Check quota before request
-    const remaining = globalKeyState.max - globalKeyState.used;
-    if (remaining <= 0) {
-      log('[!] GLOBAL KEY EXHAUSTED. Wait for 00:00 WIB reset.', 'error');
-      return;
-    }
-
-    const oldCursor = document.querySelector('.cursor');
-    if (oldCursor) oldCursor.parentElement.remove();
-
-    btn.disabled = true;
-    btnText.innerHTML = '<span class="spinner"></span>Processing...';
-
-    logCommand(`curl -X GET "https://api.theresav.eu/api/bypass/delta?url=${urlInput}" -H "x-apikey: ***"`);
-    log('[INFO] Sending request to API gateway...', 'info');
-    log('[INFO] Handshake in progress...', 'info');
-
-    try {
-      const response = await fetch(`https://api.theresav.eu/api/bypass/delta?url=${encodeURIComponent(urlInput)}`, {
-        method: 'GET',
-        headers: {
-          'x-apikey': 'LnAOf'
-        }
-      });
-
-      const data = await response.json();
-      
-      if (data.status === true || data.status === "true") {
-        log('[+] HTTP 200 OK - Bypass successful', 'success');
-        log(`[+] Creator      : ${data.creator || 'Unknown'}`, 'muted');
-        log(`[+] Time Taken   : ${data.time_taken || '-'}`, 'muted');
-        log(`[+] Original URL : ${data.original_url}`, 'success');
-        log(`[+] Ticket       : ${data.ticket ? data.ticket.substring(0, 60) + '...' : '-'}`, 'muted');
-        log(`[+] Key          : <span class="key">${data.key || '-'}</span>`, 'muted');
-        log('[SYSTEM] Bypass process complete.', 'success');
-
-        // Deduct quota
-        const updated = await incrementUsage();
-        if (updated) {
-          globalKeyState.used = updated.used;
-          renderGlobalKey();
-        } else {
-          globalKeyState.used += 1;
-          renderGlobalKey();
-        }
-      } else {
-        log('[!] HTTP 200 - API returned failure', 'error');
-        log(`[!] Response: ${JSON.stringify(data)}`, 'error');
-      }
-    } catch (err) {
-      log(`[!] NETWORK ERROR: ${err.message}`, 'error');
-      log('[!] If running locally, ensure CORS is disabled or use a proxy.', 'muted');
-    } finally {
-      btn.disabled = false;
-      btnText.textContent = 'Execute Bypass';
-      showCursor();
-    }
-  }
-
-  // Enter key support
-  document.getElementById('targetUrl').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') executeBypass();
-  });
-
-  // Init
-  window.addEventListener('firebaseReady', () => {
-    refreshGlobalKey();
-    // Refresh every 60s to sync quota
-    setInterval(refreshGlobalKey, 60000);
-  });
-
-  // Auto-show cursor
-  showCursor();
 </script>
 
 </body>
