@@ -737,15 +737,168 @@ span.av.rk-nova>img{border-color:transparent!important}
 .sbar.top{top:0;border-bottom:1px solid #4d3b00}.sbar.bottom{bottom:0;border-top:1px solid #4d3b00}
 .has-sbar header{top:22px}.has-sbar #main-app{padding-top:22px;padding-bottom:22px}
 .admin-row textarea{flex:1;padding:12px;border-radius:10px;background:var(--card2);border:1px solid var(--border2);color:var(--text);font-size:13px;resize:vertical;font-family:inherit}
+
+/* ── V6: chat row & detail script ── */
+.chat-row{display:flex;gap:10px;align-items:flex-end;max-width:90%;padding-top:14px}
+.chat-row.out{align-self:flex-end;flex-direction:row-reverse}
+.chat-row.in{align-self:flex-start}
+.chat-row.new{animation:msg-in .25s ease both}
+.chat-row .chat-msg{align-self:auto!important;max-width:none!important;min-width:0;word-break:break-word}
+.chat-row .msg-name{display:block!important;margin-bottom:3px;font-size:12px}
+.chat-row.out .msg-name{text-align:right}
+.bot-av{width:38px;height:38px;border-radius:50%;background:#0a1220;border:2px solid #1e3a5f;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sm-sheet{padding:0!important;overflow:hidden!important;max-height:92vh;display:flex;flex-direction:column}
+.sm-sheet .modal-handle{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.4)}
+#sm-body{overflow-y:auto;flex:1}
+.sm-hero{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0a0a}
+.sm-bg{position:absolute;inset:-15%;width:130%;height:130%;object-fit:cover;filter:blur(26px) brightness(.55)}
+.sm-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;animation:sm-zoom .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sm-zoom{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+.sm-grad{position:absolute;left:0;right:0;bottom:0;height:55%;z-index:2;background:linear-gradient(to top,var(--card),transparent)}
+.sm-tags{position:absolute;left:14px;top:18px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
+.sm-chip{padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;backdrop-filter:blur(8px);display:inline-flex;gap:5px;align-items:center}
+.sm-close{position:absolute;right:12px;top:16px;z-index:4;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px)}
+.sm-main{padding:0 20px 24px;margin-top:-16px;position:relative;z-index:3}
+.sm-title{font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.02em;animation:rise .5s .05s both}
+.sm-sub{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 16px;animation:rise .5s .1s both}
+.sm-sub i{margin-right:5px}
+.sm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.sm-stats>div{background:var(--card2);border:1px solid var(--border2);border-radius:14px;padding:11px 4px;text-align:center;display:flex;flex-direction:column;gap:3px;animation:rise .5s both}
+.sm-stats>div:nth-child(2){animation-delay:.05s}.sm-stats>div:nth-child(3){animation-delay:.1s}.sm-stats>div:nth-child(4){animation-delay:.15s}
+.sm-stats i{color:var(--muted);font-size:13px}.sm-stats b{font-size:12.5px;white-space:nowrap}.sm-stats span{font-size:10px;color:var(--muted)}
+.sm-desc{font-size:13px;color:#bbb;line-height:1.65;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;word-break:break-word}
+.sm-desc.open{-webkit-line-clamp:unset;display:block}
+.sm-more{display:block;color:var(--muted);font-size:11px;margin-top:4px}.sm-desc.open .sm-more{display:none}
+.sm-code-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.sm-lua{font-size:9px;padding:2px 7px;border-radius:5px;background:#0a0f1a;border:1px solid #1e3a5f;color:var(--blue)}
+.sm-code{position:relative;background:#050505;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px;overflow:hidden}
+.sm-codetxt{font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;color:#d4d4d4;word-break:break-all;white-space:pre-wrap}
+.k1{color:#c084fc}.k2{color:#60a5fa}.k3{color:#86efac}
+.sm-code.locked .sm-codetxt{filter:blur(7px);user-select:none;pointer-events:none;opacity:.7}
+.sm-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+.sm-lock>i{font-size:22px;color:var(--orange);animation:float 3s ease-in-out infinite}
+.sm-lock b{font-size:13px}.sm-lock span{font-size:11px;color:var(--muted);max-width:240px;line-height:1.5}
+.sm-unlock{margin-top:6px;padding:11px 20px;border-radius:12px;border:none;background:var(--text);color:var(--bg);font-weight:800;font-size:13px;cursor:pointer;display:flex;gap:8px;align-items:center;animation:unlock-glow 2s ease-in-out infinite}
+@keyframes unlock-glow{50%{box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 24px rgba(255,255,255,.25)}}
+.sm-code.reveal{animation:reveal .7s cubic-bezier(.2,.8,.2,1) both;border-color:#004d1a}
+@keyframes reveal{from{filter:blur(8px);opacity:.4}to{filter:none;opacity:1}}
+.sm-actions{display:flex;gap:10px}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+/* ── LOADING SCREEN BARU ── */
+#boot-splash{background:radial-gradient(ellipse at 50% 28%,#161616,#000 72%);gap:0}
+.bs-aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bs-aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.32;animation:bs-drift 7s ease-in-out infinite alternate}
+.bs-aurora i:nth-child(1){width:260px;height:260px;background:#3b82f6;top:-60px;left:-70px}
+.bs-aurora i:nth-child(2){width:300px;height:300px;background:#a855f7;bottom:-90px;right:-90px;animation-delay:-2s}
+.bs-aurora i:nth-child(3){width:200px;height:200px;background:#ffffff;top:42%;left:55%;opacity:.12;animation-delay:-4s}
+@keyframes bs-drift{to{transform:translate(40px,30px) scale(1.2)}}
+.bs-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+#boot-splash.boot-hide .bs-center{transform:scale(1.12);opacity:0}
+.bs-mark{position:relative;width:68px;height:68px;margin-bottom:10px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.bs-core{position:absolute;inset:0;border-radius:22px;background:linear-gradient(145deg,#1f1f1f,#0a0a0a);border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1);animation:bs-pulse 2s ease-in-out infinite}
+.bs-core i{filter:drop-shadow(0 0 10px rgba(255,255,255,.7))}
+@keyframes bs-pulse{50%{transform:scale(1.06);box-shadow:0 14px 50px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14)}}
+.bs-orbit{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.bs-orbit.o1{inset:-16px;border-top-color:#fff;animation:spin 1.5s linear infinite}
+.bs-orbit.o2{inset:-30px;border-bottom-color:#60a5fa;animation:spin 2.4s linear infinite reverse}
+.boot-txt{height:46px;max-width:72vw}
+.boot-sub{margin-top:-6px!important;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px!important}
+.bs-bottom{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(260px,66vw);animation:rise .7s .2s cubic-bezier(.2,.8,.2,1) both}
+.bs-status{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.bs-status #bs-msg{transition:opacity .18s}
+.bs-pct{font-variant-numeric:tabular-nums;color:var(--text);font-weight:700}
+.bs-bar{height:5px;border-radius:99px;background:#161616;border:1px solid #232323;overflow:hidden}
+.bs-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#a855f7,#fff);background-size:200% 100%;animation:shimmer 1.4s linear infinite;transition:width .25s ease-out;box-shadow:0 0 12px rgba(168,85,247,.6)}
+
+/* ── V7: polish profesional (halus) ── */
+:root{--radius:14px}
+.stat-card,.profile-card,.acc-menu-item,.feat,.team-card,.blog-card,.rk-card,.lb-row,.tool-card,.about-stats{border-radius:14px;box-shadow:none}
+.profile-card{background-image:none}
+header{padding:10px 16px}
+.burger{width:38px;height:38px;border-radius:10px;font-size:15px}
+.section-header h3{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.about-badge,.so-ico,.sm-lock>i{animation:none}
+.about-badge{box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.banner-wrap img{animation:none}
+@media (hover:hover){.feat:hover,.team-card:hover,.stat-card:hover,.sosial-item:hover,.channel-btn:hover{transform:none}}
+/* ── tools ── */
+.ti{display:flex;align-items:center;gap:14px;padding:14px;background:var(--card);border:1px solid var(--border2);border-radius:14px;cursor:pointer;transition:border-color .2s,transform .15s;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.ti:active{transform:scale(.98)}
+@media (hover:hover){.ti:hover{border-color:#3d3d3d}}
+.ti-ico,.tm-ico{--c:#3b82f6;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#000);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);flex-shrink:0}
+.ti-main{flex:1;min-width:0}.ti-name{font-size:14px;font-weight:700}.ti-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.ti-arrow{color:var(--muted);font-size:12px}
+.tm{padding:6px 22px 26px}
+.tm-ico{width:60px;height:60px;border-radius:18px;font-size:24px;margin:8px 0 14px}
+.tm h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tm-short{font-size:13px;color:var(--muted);margin-top:4px}
+.tm-label{margin:20px 0 8px;font-size:12px;font-weight:700;color:var(--muted);display:flex;gap:7px;align-items:center}
+.tm-long{font-size:13.5px;line-height:1.75;color:#cfcfcf;white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px solid var(--border2);border-radius:14px;padding:14px}
+/* ── kartu script: premium vs free ── */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ang{to{--ang:360deg}}
+@keyframes shine{0%,55%{left:-70%}100%{left:140%}}
+.sc-card-v,.sc-card-h{position:relative}
+.sc-rib{position:absolute;top:6px;right:6px;z-index:3;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;backdrop-filter:blur(6px)}
+.sc-rib.prem{background:rgba(249,115,22,.92);color:#1a0a00}
+.sc-rib.free{background:rgba(0,0,0,.6);color:var(--green);border:1px solid rgba(34,197,94,.45)}
+.sc-card-v.prem,.sc-card-h.prem{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),#f97316,#fbbf24,#fff7ed,#fbbf24,#f97316) border-box;animation:ang 5s linear infinite}
+.sc-card-v.prem::after,.sc-card-h.prem::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);pointer-events:none;z-index:2;animation:shine 4s ease-in-out infinite}
+.sc-card-v.prem:active,.sc-card-h.prem:active{box-shadow:0 0 0 2px rgba(249,115,22,.45),0 0 26px rgba(249,115,22,.35)}
+.sc-card-v.free,.sc-card-h.free{border-color:rgba(34,197,94,.28);transition:border-color .2s,box-shadow .2s,transform .15s}
+.sc-card-v.free:active,.sc-card-h.free:active{border-color:rgba(34,197,94,.7);box-shadow:0 0 22px rgba(34,197,94,.25)}
+.sm-sheet.prem{box-shadow:0 0 0 1px rgba(249,115,22,.55),0 -12px 50px rgba(249,115,22,.2)}
+.sm-sheet.free{box-shadow:0 0 0 1px rgba(34,197,94,.4),0 -12px 40px rgba(34,197,94,.12)}
+.sm-sheet.prem .sm-hero::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-60%;z-index:3;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-18deg);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sc-card-v.prem,.sc-card-h.prem{animation:none}}
+
+/* ── Quota Key ── */
+#sidebar.open .sb-item:nth-child(9){transition-delay:.29s}#sidebar.open .sb-item:nth-child(10){transition-delay:.32s}
+.qk-hero{margin:16px;padding:18px;border-radius:18px;border:1px solid var(--border2);background:linear-gradient(160deg,#151515,#080808);animation:rise .5s both}
+.qk-top{display:flex;align-items:center;gap:14px}
+.qk-ico{width:48px;height:48px;border-radius:14px;background:#1a0f00;border:1px solid #4d2600;color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.qk-main{flex:1;min-width:0}.qk-lbl{font-size:12px;color:var(--muted)}
+.qk-num{font-size:30px;font-weight:800;line-height:1.1;margin-top:2px;letter-spacing:-.02em}.qk-num small{font-size:15px;color:var(--muted);font-weight:600}
+.qk-reset{text-align:right;font-size:10.5px;color:var(--muted)}
+.qk-reset span{display:block;font-size:14px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.qk-keys{display:flex;gap:10px;margin:16px 0 4px}
+.qk-keys i{flex:1;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#101010;border:1px solid var(--border2);color:#333;transition:.3s}
+.qk-keys i.on{background:#1a0f00;border-color:#6b3a00;color:var(--orange);box-shadow:0 0 18px rgba(249,115,22,.18)}
+.qk-bonus{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:#0d0a1a;border:1px solid #2d1f4d;font-size:12.5px;color:#c4a5f7}
+.qk-bonus b{margin-left:auto;font-size:15px;color:#fff}
+.qk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px 8px}
+.qk-grid>div{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;gap:3px;animation:rise .5s both}
+.qk-grid>div:nth-child(2){animation-delay:.05s}.qk-grid>div:nth-child(3){animation-delay:.1s}
+.qk-grid i{color:var(--muted);font-size:13px}.qk-grid b{font-size:16px}.qk-grid span{font-size:10px;color:var(--muted)}
+.qk-hist{padding:0 16px}
+.qk-row{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--border2);border-radius:14px;margin-bottom:8px;animation:rise .4s both}
+.qk-ri{--c:#f97316;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#000);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);flex-shrink:0}
+.qk-rm{flex:1;min-width:0}.qk-rt{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qk-rs{font-size:11px;color:var(--muted);margin-top:2px}
+.qk-rv{font-size:12px;font-weight:800;white-space:nowrap}
+.qk-faqs{padding:0 16px 8px}
+.qk-faq{background:var(--card);border:1px solid var(--border2);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.qk-faq summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:600}
+.qk-faq summary::-webkit-details-marker{display:none}
+.qk-faq summary>i:first-child{color:var(--muted);width:18px;text-align:center}
+.qk-faq summary span{flex:1}
+.qk-chev{font-size:11px;color:var(--muted);transition:transform .25s}
+.qk-faq[open] .qk-chev{transform:rotate(180deg)}
+.qk-ans{padding:0 14px 14px 44px;font-size:12.5px;color:#bdbdbd;line-height:1.75;white-space:pre-wrap;word-break:break-word;animation:rise .3s both}
 </style>
 </head>
 <body>
 <div id="boot-splash">
-  <div class="boot-glow"></div>
-  <div class="boot-logo-ring"><div class="boot-logo-core"><i class="fa-solid fa-bolt"></i></div></div>
-  <img class="brand-txt boot-txt" src="assets/teks.png" alt="Yumzz Archive" onerror="this.style.display='none'">
-  <p class="boot-sub">Script &amp; Executor Hub</p>
-  <div class="boot-progress"><div class="boot-progress-bar"></div></div>
+  <div class="bs-aurora"><i></i><i></i><i></i></div>
+  <div class="bs-center">
+    <div class="bs-mark"><span class="bs-orbit o1"></span><span class="bs-orbit o2"></span><div class="bs-core"><i class="fa-solid fa-bolt"></i></div></div>
+    <img class="brand-txt boot-txt" src="assets/teks.png" alt="Yumzz Archive" onerror="this.style.display='none'">
+    <p class="boot-sub">Script &amp; Executor Hub</p>
+  </div>
+  <div class="bs-bottom">
+    <div class="bs-status"><span id="bs-msg">Menyiapkan aplikasi...</span><span class="bs-pct" id="bs-pct">0%</span></div>
+    <div class="bs-bar"><div class="bs-fill" id="bs-fill"></div></div>
+  </div>
 </div>
 <canvas id="network-canvas"></canvas>
 <div id="toast-wrap"></div>
@@ -997,6 +1150,9 @@ span.av.rk-nova>img{border-color:transparent!important}
     </div>
   </div>
 
+  <!-- QUOTA KEY -->
+  <div id="page-quota" class="page hidden"><div id="quota-body"></div></div>
+
   <!-- RANK -->
   <div id="page-rank" class="page hidden"><div id="rank-body"></div></div>
 
@@ -1008,11 +1164,8 @@ span.av.rk-nova>img{border-color:transparent!important}
 
   <!-- TOOLS -->
   <div id="page-tools" class="page hidden">
-    <div class="empty-state" style="min-height:70vh">
-      <i class="fa-solid fa-toolbox" style="font-size:44px;opacity:.35"></i>
-      <h3>Segera Hadir</h3>
-      <p>Fitur Tools sedang dalam pengembangan.</p>
-    </div>
+    <div class="section-header" style="padding-top:20px"><h3><i class="fa-solid fa-toolbox"></i> Tools</h3></div>
+    <div class="tools-menu" id="tools-list"></div>
   </div>
 
   <!-- ABOUT -->
@@ -1109,6 +1262,7 @@ span.av.rk-nova>img{border-color:transparent!important}
       <div class="sb-item" data-p="sosial" onclick="switchPage('sosial')"><i class="fa-solid fa-users"></i>Sosial</div>
       <div class="sb-item" data-p="rank" onclick="switchPage('rank')"><i class="fa-solid fa-ranking-star"></i>Rank</div>
       <div class="sb-item" data-p="leaderboard" onclick="switchPage('leaderboard')"><i class="fa-solid fa-trophy"></i>Leaderboard</div>
+      <div class="sb-item" data-p="quota" onclick="switchPage('quota')"><i class="fa-solid fa-key"></i>Quota Key</div>
       <div class="sb-sep"></div>
       <div class="sb-item" data-p="tools" onclick="switchPage('tools')"><i class="fa-solid fa-toolbox"></i>Tools</div>
       <div class="sb-item" data-p="about" onclick="switchPage('about')"><i class="fa-solid fa-circle-info"></i>About</div>
@@ -1247,6 +1401,10 @@ span.av.rk-nova>img{border-color:transparent!important}
       <div class="admin-row"><textarea id="st-season-text" rows="4" maxlength="400" placeholder="Teks informasi..."></textarea></div>
       <div class="st-acts" style="margin:-2px 0 12px"><button class="st-btn" onclick="stSeasonTpl()">Pakai Template</button></div>
       <div class="admin-row"><button onclick="stSeasonApply()" style="width:100%">Terapkan</button></div>
+      <h4 style="color:var(--red)">Zona Bahaya</h4>
+      <div class="st-row" style="border-color:#4d0000"><div class="st-top"><div class="st-main"><b><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> Reset Semua Database</b>
+        <p>Direset: EXP, rank, badge VP, bonus kuota, mute, Global Chat, blog &amp; komentar, kode redeem, peringatan, siaran, season kembali ke 1.<br>Tetap aman: akun, password, foto profil, <b>role</b>, status ban, executor, setting bot.</p></div></div>
+        <div class="st-acts"><button class="st-btn danger" onclick="stResetAll()"><i class="fa-solid fa-trash-can"></i> Reset Semua Data</button></div></div>
     </div>
     <div class="st-sec hidden" id="st-bc">
       <div class="admin-toggle-row"><span>Mode Maintenance</span><button class="toggle" id="admin-maint-toggle" onclick="adminToggleMaintenance()"></button></div>
@@ -1260,31 +1418,15 @@ span.av.rk-nova>img{border-color:transparent!important}
 
 <!-- Script Modal -->
 <div class="modal-overlay" id="script-modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-sheet">
+  <div class="modal-sheet sm-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-body">
-      <div class="modal-title" id="m-title">Memuat...</div>
-      <div class="modal-game" id="m-game">Game</div>
-      <div class="modal-tags">
-        <span id="m-key" class="modal-tag" style="background:#111;border:1px solid #333">-</span>
-        <span id="m-status" class="modal-tag" style="background:#111;border:1px solid #333">-</span>
-      </div>
-      <div class="modal-stats">
-        <span><i class="fa-solid fa-eye"></i> <span id="m-views">0</span> views</span>
-        <span><i class="fa-solid fa-heart"></i> <span id="m-likes">0</span> likes</span>
-      </div>
-      <span class="code-label">Loadstring</span>
-      <pre id="m-code">Memuat kode...</pre>
-      <div class="modal-actions">
-        <button class="btn w-full" onclick="copyCode()"><i class="fa-solid fa-copy"></i> Copy</button>
-        <button class="btn btn-outline w-full" onclick="downloadCode()"><i class="fa-solid fa-download"></i> Download</button>
-      </div>
-    </div>
+    <div id="sm-body"></div>
   </div>
 </div>
 
 <div id="season-overlay" class="hidden"><div class="so-box"><div class="so-ico"><i class="fa-solid fa-flag-checkered"></i></div><h2 id="so-title"></h2><p id="so-text"></p><div id="so-count" class="hidden"></div><button class="so-link hidden" id="so-staff" onclick="seasonStaffTry()">Masuk sebagai staf</button></div></div>
 <div class="sbar top hidden" id="sbar-top"></div><div class="sbar bottom hidden" id="sbar-bottom"></div>
+<div class="modal-overlay" id="tool-modal" onclick="if(event.target===this)closeTool()"><div class="modal-sheet"><div class="modal-handle"></div><div id="tool-body"></div></div></div>
 <div class="sx-overlay" id="sx-modal"><div class="sx-box"><div class="sx-ico" id="sx-ico"></div><h3 id="sx-title"></h3><p id="sx-text"></p><input id="sx-input" class="hidden"><div class="sx-actions"><button class="sx-b ghost hidden" id="sx-cancel">Batal</button><button class="sx-b" id="sx-ok">OK</button></div></div></div>
 <!-- BLOG PANELS -->
 <div class="acc-panel" id="panel-blog">
@@ -1660,7 +1802,7 @@ function checkDailyQuota() {
   }
 }
 function hasUnlimitedQuota() {
-  return currentUser && ['VIP','VVIP','MODERATOR','ADMIN','OWNER'].includes(currentUser.access);
+  return currentUser && ['VIP','VVIP','VVIP+','MODERATOR','ADMIN','OWNER'].includes(currentUser.access);
 }
 
 // ── UPLOAD FOTO (termai) ──
@@ -1843,6 +1985,8 @@ window.switchPage = function(page) {
   closeSidebar(); window.scrollTo(0,0);
   if(page==="vault"){exitVault();resetVaultSearch();}
   if(page==="sosial")closeSosial();
+  clearInterval(window.qkTimer);
+  if(page==="quota")renderQuotaPage();
   if(page==="rank")renderRankPage();
   if(page==="leaderboard")renderLeaderboard();
 }
@@ -1897,13 +2041,13 @@ function mkImgSrc(s){return s.imageUrl||s.game?.thumbnailUrl||"https://ui-avatar
 
 function createCardH(s){
   if(!s)return"";
-  return`<div class="sc-card-h" onclick="openScriptDetail('${s.slug}')"><img src="${mkImgSrc(s)}" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=SC&background=111&color=333&size=140'"><div class="sc-title">${s.title}</div></div>`;
+  return`<div class="sc-card-h ${s.isKeySystem?"free":"prem"}" onclick="openScriptDetail('${s.slug}')">${s.isKeySystem?'<span class="sc-rib free"><i class="fa-solid fa-key"></i></span>':'<span class="sc-rib prem"><i class="fa-solid fa-crown"></i></span>'}<img src="${mkImgSrc(s)}" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=SC&background=111&color=333&size=140'"><div class="sc-title">${s.title}</div></div>`;
 }
 function createCardV(s){
   if(!s)return"";
   const keyBadge=s.isKeySystem?`<span class="badge badge-free">Free</span>`:`<span class="badge badge-key">Premium</span>`;
   const patchBadge=s.isPatched?`<span class="badge badge-patched">Patched</span>`:`<span class="badge badge-working">Working</span>`;
-  return`<div class="sc-card-v" onclick="openScriptDetail('${s.slug}')"><img src="${mkImgSrc(s)}" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=SC&background=111&color=333&size=140'"><div class="sc-info"><div class="sc-name">${s.title}</div><div class="sc-game">${s.game?.title||"-"}</div><div class="sc-badges">${keyBadge}${patchBadge}</div></div></div>`;
+  return`<div class="sc-card-v ${s.isKeySystem?"free":"prem"}" onclick="openScriptDetail('${s.slug}')">${s.isKeySystem?'<span class="sc-rib free"><i class="fa-solid fa-key"></i></span>':'<span class="sc-rib prem"><i class="fa-solid fa-crown"></i></span>'}<img src="${mkImgSrc(s)}" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=SC&background=111&color=333&size=140'"><div class="sc-info"><div class="sc-name">${s.title}</div><div class="sc-game">${s.game?.title||"-"}</div><div class="sc-badges">${keyBadge}${patchBadge}</div></div></div>`;
 }
 
 let allVaultScripts = []; // cache utk filter tab Semua/Premium di Vault
@@ -2024,60 +2168,104 @@ window.handleSearch = function(q) {
 }
 
 // ── DETAIL MODAL ──
+let scriptCur=null;
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const unlockKey=()=>"yv_unlock_"+(currentUser?.id||"g")+"_"+todayKey();
+const isUnlocked=sl=>{try{return JSON.parse(localStorage.getItem(unlockKey())||"[]").includes(sl);}catch(e){return false;}};
+const markUnlocked=sl=>{try{const a=JSON.parse(localStorage.getItem(unlockKey())||"[]");if(!a.includes(sl)){a.push(sl);localStorage.setItem(unlockKey(),JSON.stringify(a));}}catch(e){}};
+function hlLua(c){return c.split(/(loadstring|game:HttpGet|"[^"]*")/g).map(t=>{const e=escapeHtml(t);if(t==="loadstring")return`<span class="k1">${e}</span>`;if(t==="game:HttpGet")return`<span class="k2">${e}</span>`;if(t[0]==='"')return`<span class="k3">${e}</span>`;return e;}).join("");}
+function quotaInfo(){
+  if(!currentUser) return "";
+  if(hasUnlimitedQuota()) return "Role kamu: unlock tanpa batas";
+  checkDailyQuota(); const used=currentUser.premiumUsedToday||0, bonus=currentUser.bonusQuota||0;
+  return used<3?`Unlock memakai 1 kuota harian (sisa ${3-used} dari 3)`:bonus>0?`Kuota harian habis. Unlock memakai 1 bonus key (sisa ${bonus})`:"Kuota harian habis";
+}
+function renderScriptDetail(d,code,locked,justUnlocked){
+  const img=escapeHtml(mkImgSrc(d)), fb="https://ui-avatars.com/api/?name=SC&background=111&color=333&size=400";
+  const prem=!d.isKeySystem, game=d.game?.title||"-", author=d.user?.username||d.author||"";
+  const dt=d.updatedAt||d.createdAt, date=dt?new Date(dt).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"-";
+  const mob=d.mobileReady===true?"Ya":d.mobileReady===false?"Tidak":"-";
+  const sh=document.querySelector(".sm-sheet"); sh.classList.toggle("prem",prem); sh.classList.toggle("free",!prem);
+  const desc=(d.description||d.desc||"").toString().trim();
+  const codeBox=locked
+    ?`<div class="sm-code locked"><div class="sm-codetxt">${hlLua('loadstring(game:HttpGet("https://rscripts.net/raw/xxxxxxxxxxxx"))()')}</div>
+       <div class="sm-lock"><i class="fa-solid fa-lock"></i><b>Script Premium Terkunci</b><span>${escapeHtml(quotaInfo())}</span>
+       <button class="sm-unlock" onclick="unlockScript()"><i class="fa-solid fa-lock-open"></i> Unlock Script</button></div></div>`
+    :`<div class="sm-code${justUnlocked?" reveal":""}"><div class="sm-codetxt" id="m-code">${hlLua(code)}</div></div>`;
+  document.getElementById("sm-body").innerHTML=`
+    <div class="sm-hero"><img class="sm-bg" src="${img}" alt=""><img class="sm-img" src="${img}" alt="" onerror="this.src='${fb}'">
+      <div class="sm-grad"></div>
+      <div class="sm-tags"><span class="sm-chip" style="background:${prem?"rgba(26,10,0,.75)":"rgba(0,26,9,.75)"};color:${prem?"var(--orange)":"var(--green)"};border:1px solid ${prem?"#4d2600":"#004d1a"}"><i class="fa-solid fa-${prem?"crown":"key"}"></i>${prem?"Premium":"Free"}</span>
+      <span class="sm-chip" style="background:${d.isPatched?"rgba(26,0,0,.75)":"rgba(0,26,9,.75)"};color:${d.isPatched?"var(--red)":"var(--green)"};border:1px solid ${d.isPatched?"#4d0000":"#004d1a"}"><i class="fa-solid fa-${d.isPatched?"bug":"circle-check"}"></i>${d.isPatched?"Patched":"Working"}</span></div>
+      <button class="sm-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="sm-main">
+      <h2 class="sm-title" id="m-title">${escapeHtml(d.title)}</h2>
+      <div class="sm-sub"><span><i class="fa-solid fa-gamepad"></i> ${escapeHtml(game)}</span>${author?`<span><i class="fa-solid fa-user"></i> ${escapeHtml(author)}</span>`:""}</div>
+      <div class="sm-stats">
+        <div><i class="fa-solid fa-eye"></i><b>${(d.views||0).toLocaleString()}</b><span>Views</span></div>
+        <div><i class="fa-solid fa-heart"></i><b>${(d.likes||0).toLocaleString()}</b><span>Likes</span></div>
+        <div><i class="fa-solid fa-mobile-screen"></i><b>${mob}</b><span>Mobile</span></div>
+        <div><i class="fa-regular fa-calendar"></i><b>${escapeHtml(date)}</b><span>Update</span></div>
+      </div>
+      ${desc?`<div class="sm-desc" id="sm-desc" onclick="this.classList.toggle('open')">${escapeHtml(desc)}<span class="sm-more">Selengkapnya <i class="fa-solid fa-chevron-down"></i></span></div>`:""}
+      <div class="sm-code-head"><span><i class="fa-solid fa-terminal"></i> Loadstring</span><span class="sm-lua">LUA</span></div>
+      ${codeBox}
+      <div class="sm-actions">
+        <button class="btn w-full" onclick="copyCode()" ${locked?"disabled":""}><i class="fa-solid fa-copy"></i> Copy</button>
+        <button class="btn btn-outline w-full" onclick="downloadCode()" ${locked?"disabled":""}><i class="fa-solid fa-download"></i> Download</button>
+      </div>
+    </div>`;
+}
 window.openScriptDetail = async function(slug) {
-  currentSlug=slug;
+  currentSlug=slug; currentCode=""; scriptCur=null;
   document.getElementById("script-modal").classList.add("active");
-  document.getElementById("m-title").textContent="Memuat...";
-  document.getElementById("m-code").textContent="Mengambil data...";
+  document.getElementById("sm-body").innerHTML=`<div class="skel" style="aspect-ratio:16/9;border-radius:0"></div><div style="padding:20px"><div class="skel" style="height:22px;width:70%;margin-bottom:10px"></div><div class="skel" style="height:14px;width:40%;margin-bottom:20px"></div><div class="skel" style="height:90px"></div></div>`;
   const d=await fetchRS("/scripts/"+slug);
-  // Cek kuota harian untuk script premium (Keyless) jika access Standar.
-  // Key System = free/unlimited, Keyless = premium (dibatasi 3x/hari).
-  if(d && !d.isKeySystem && currentUser && !hasUnlimitedQuota()){
-    checkDailyQuota(); // jaga-jaga kalau app dibiarin kebuka lewat tengah malam
-    const used=currentUser.premiumUsedToday||0;
-    const bonus=currentUser.bonusQuota||0;
-    if(used<3){
-      currentUser.premiumUsedToday=used+1;
-      update(ref(db,'users/'+currentUser.id),{premiumUsedToday:used+1});
-    } else if(bonus>0){
-      currentUser.bonusQuota=bonus-1;
-      update(ref(db,'users/'+currentUser.id),{bonusQuota:bonus-1});
-      showToast("1 bonus key terpakai, sisa "+(bonus-1),"info");
-    } else {
-      document.getElementById("script-modal").classList.remove("active");
-      document.getElementById("kuota-habis-modal").classList.add("active");
-      return;
+  if(!d){ document.getElementById("sm-body").innerHTML=`<div class="empty-state" style="padding:50px 20px"><i class="fa-solid fa-triangle-exclamation"></i><h3>Gagal memuat</h3><p>Coba lagi nanti</p></div>`; return; }
+  scriptCur=d;
+  const rawUrl=d.rawScript||`https://rscripts.net/raw/${slug}`;
+  const code=`loadstring(game:HttpGet("${rawUrl}"))()`;
+  const locked=!d.isKeySystem&&!isUnlocked(slug);
+  if(!locked) currentCode=code;
+  renderScriptDetail(d,code,locked,false);
+  if(currentUser){update(ref(db,'users/'+currentUser.id),{scriptsViewed:(currentUser.scriptsViewed||0)+1});}
+}
+window.unlockScript = async function() {
+  if(!scriptCur) return;
+  const d=scriptCur, slug=currentSlug, already=isUnlocked(slug);
+  if(currentUser&&!already){
+    let type="unlimited";
+    if(!hasUnlimitedQuota()){
+      checkDailyQuota();
+      const used=currentUser.premiumUsedToday||0, bonus=currentUser.bonusQuota||0;
+      if(used<3){
+        type="daily"; currentUser.premiumUsedToday=used+1;
+        update(ref(db,'users/'+currentUser.id),{premiumUsedToday:used+1});
+      } else if(bonus>0){
+        type="bonus"; currentUser.bonusQuota=bonus-1;
+        update(ref(db,'users/'+currentUser.id),{bonusQuota:bonus-1});
+        showToast("1 bonus key terpakai, sisa "+(bonus-1),"info");
+      } else {
+        document.getElementById("script-modal").classList.remove("active");
+        document.getElementById("kuota-habis-modal").classList.add("active");
+        return;
+      }
+      renderPremiumQuotaCard();
     }
-    renderPremiumQuotaCard();
+    quotaLogPush({type,slug,title:d.title||slug});
   }
-  if(d){
-    document.getElementById("m-title").textContent=d.title;
-    document.getElementById("m-game").textContent=d.game?.title||"-";
-    const mk=document.getElementById("m-key");
-    mk.textContent=d.isKeySystem?"Key System (Free)":"Keyless (Premium)";
-    mk.style.background=d.isKeySystem?"#001a09":"#1a0a00";
-    mk.style.color=d.isKeySystem?"var(--green)":"var(--orange)";
-    mk.style.border=`1px solid ${d.isKeySystem?"#00251a":"#2a1500"}`;
-    const ms=document.getElementById("m-status");
-    ms.textContent=d.isPatched?"Patched":"Working";
-    ms.style.background=d.isPatched?"#1a0000":"#001a09";
-    ms.style.color=d.isPatched?"var(--red)":"var(--green)";
-    ms.style.border=`1px solid ${d.isPatched?"#250000":"#00251a"}`;
-    document.getElementById("m-views").textContent=(d.views||0).toLocaleString();
-    document.getElementById("m-likes").textContent=(d.likes||0).toLocaleString();
-    const rawUrl=d.rawScript||`https://rscripts.net/raw/${slug}`;
-    currentCode=`loadstring(game:HttpGet("${rawUrl}"))()`;
-    document.getElementById("m-code").textContent=currentCode;
-    if(currentUser){update(ref(db,'users/'+currentUser.id),{scriptsViewed:(currentUser.scriptsViewed||0)+1});}
-  } else {document.getElementById("m-title").textContent="Gagal memuat";}
+  markUnlocked(slug);
+  currentCode=`loadstring(game:HttpGet("${d.rawScript||`https://rscripts.net/raw/${slug}`}"))()`;
+  renderScriptDetail(d,currentCode,false,true);
+  showToast("Script terbuka","success");
 }
 window.closeModal = function(){document.getElementById("script-modal").classList.remove("active");}
 window.copyCode = function(){
-  if(!currentCode) return;
+  if(!currentCode) return showToast("Unlock script dulu","info");
   navigator.clipboard.writeText(currentCode).then(()=>showToast("Script berhasil dicopy!","success")).catch(()=>showToast("Gagal copy","error"));
 }
 window.downloadCode = function(){
-  if(!currentCode)return;
+  if(!currentCode) return showToast("Unlock script dulu","info");
   const b=new Blob([currentCode],{type:"text/plain"});
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="script_"+currentSlug+".lua";a.click();
   showToast("Script didownload","success");
@@ -2099,23 +2287,34 @@ window.closeSosial = function() {
   document.getElementById("page-private-chat").classList.add("hidden");
   if(globalChatListener){globalChatListener();globalChatListener=null;}
 }
-let chatSeen=new Set();
+let chatSeen=new Set(), chatMsgs=[], usersCache={};
+async function loadUsersCache(){
+  try{ const o=(await get(ref(db,'users'))).val()||{}; usersCache={};
+    for(const [id,v] of Object.entries(o)) usersCache[id]={id,username:v.username,pfp:v.pfp,rank:v.rank,access:v.access,vp:v.vp||0}; }catch(e){}
+}
+function renderChat(){
+  const wrap=document.getElementById("global-messages"); if(!wrap) return;
+  if(!chatMsgs.length){wrap.innerHTML=`<div class="chat-empty"><i class="fa-regular fa-comment-dots"></i><p>Jadilah yang pertama chat!</p></div>`;return;}
+  const first=chatSeen.size===0;
+  wrap.innerHTML=chatMsgs.map(msg=>{
+    const isMe=msg.uid===currentUser?.id;
+    const fresh=!first&&!chatSeen.has(msg.id); chatSeen.add(msg.id);
+    const t=msg.ts?new Date(msg.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):"--:--";
+    const u=Object.assign({username:msg.name||"User",rank:msg.rank,access:msg.access,id:msg.uid,vp:msg.vp},usersCache[msg.uid]||{});
+    const av=msg.bot?'<span class="bot-av"><i class="fa-solid fa-robot"></i></span>':avatarHTML(u,38);
+    const nm=msg.bot?escapeHtml(msg.name||"Bot")+' <span class="bot-tag">BOT</span>':nameHTML(u);
+    return`<div class="chat-row ${isMe?"out":"in"}${fresh?" new":""}">${av}<div class="chat-msg ${isMe?"outgoing":"incoming"}${msg.bot?" bot":""}"><div class="msg-name">${nm}</div><div>${escapeHtml(msg.text)}</div><div class="msg-time">${t}</div></div></div>`;
+  }).join("");
+  requestAnimationFrame(()=>{wrap.scrollTop=wrap.scrollHeight;});
+}
 function listenGlobalChat() {
-  chatSeen=new Set();
+  chatSeen=new Set(); chatMsgs=[];
+  loadUsersCache().then(renderChat);
   const q2=query(ref(db,"chats/global"),orderByChild("ts"),limitToLast(50));
   globalChatListener=onValue(q2,snap=>{
-    const wrap=document.getElementById("global-messages");
-    if(!snap.exists()){wrap.innerHTML=`<div class="chat-empty"><i class="fa-regular fa-comment-dots"></i><p>Jadilah yang pertama chat!</p></div>`;return;}
-    const msgs=[];snap.forEach(c=>msgs.push({id:c.key,...c.val()}));
-    const first=chatSeen.size===0;
-    wrap.innerHTML=msgs.map(msg=>{
-      const isMe=msg.uid===currentUser?.id;
-      const fresh=!first&&!chatSeen.has(msg.id); chatSeen.add(msg.id);
-      const t=msg.ts?new Date(msg.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):"--:--";
-      const u={username:msg.name||"User",rank:msg.rank,access:msg.access,id:msg.uid,vp:msg.vp};
-      return`<div class="chat-msg ${isMe?"outgoing":"incoming"}${msg.bot?" bot":""}${fresh?" new":""}">${!isMe?`<div class="msg-name">${msg.bot?escapeHtml(msg.name||"Bot")+' <span class="bot-tag">BOT</span>':nameHTML(u)}</div>`:""}<div>${escapeHtml(msg.text)}</div><div class="msg-time">${t}</div></div>`;
-    }).join("");
-    requestAnimationFrame(()=>{wrap.scrollTop=wrap.scrollHeight;});
+    chatMsgs=[]; snap.forEach(c=>{chatMsgs.push({id:c.key,...c.val()});});
+    renderChat();
+    if(chatMsgs.some(m=>m.uid&&m.uid!=="bot"&&!usersCache[m.uid])) loadUsersCache().then(renderChat);
   },err=>{ showToast("Gagal memuat chat: "+err.message,"error"); });
   onValue(query(ref(db,"online"),limitToLast(100)),s=>{
     document.getElementById("online-count").textContent=(s.size||1)+" online";
@@ -2226,21 +2425,23 @@ window.submitRedeem = async function() {
   const cref = ref(db,'redeem_codes/'+code), uid = currentUser.id;
   try{
     if(!(await get(cref)).exists()) return showToast("Kode tidak valid","error");
+    let why = "";
     const tx = await runTransaction(cref, cur=>{
-      if(!cur) return;
-      if(cur.usesLeft!==undefined && cur.usesLeft<=0) return;
-      if(cur.redeemedBy && cur.redeemedBy[uid]) return;
+      if(cur===null) return cur;   // cache lokal kosong: kembalikan null agar Firebase ambil data asli lalu ulangi
+      why = "";
+      if(cur.usesLeft!==undefined && cur.usesLeft<=0){ why="habis"; return; }
+      if(cur.redeemedBy && cur.redeemedBy[uid]){ why="dipakai"; return; }
       if(cur.usesLeft!==undefined) cur.usesLeft--;
       cur.redeemedBy = cur.redeemedBy||{}; cur.redeemedBy[uid] = Date.now();
       return cur;
     });
-    if(!tx.committed) return showToast("Kode habis atau sudah pernah kamu pakai","error");
+    if(!tx.committed||!tx.snapshot.exists()) return showToast(why==="dipakai"?"Kamu sudah pernah memakai kode ini":why==="habis"?"Kode sudah habis dipakai":"Kode tidak valid","error");
     const d = tx.snapshot.val(), upd = {}, got = [];
     if(d.role && !LV[currentUser.access] && ACCESS_LIST.indexOf(d.role)>=ACCESS_LIST.indexOf(currentUser.access)){
       upd.access = d.role; upd.roleExpiresAt = d.days ? Date.now()+d.days*864e5 : null; got.push("Role "+d.role);
     }
     if(d.rank){ upd.rank = d.rank; got.push("Rank "+d.rank); }
-    if(d.quota){ const b=(await get(ref(db,'users/'+uid+'/bonusQuota'))).val()||0; upd.bonusQuota=b+d.quota; got.push("+"+d.quota+" kuota"); }
+    if(d.quota){ const b=(await get(ref(db,'users/'+uid+'/bonusQuota'))).val()||0; upd.bonusQuota=b+d.quota; got.push("+"+d.quota+" kuota"); quotaLogPush({type:"redeem",amount:d.quota,code}); }
     if(d.resetQuota){ upd.premiumUsedToday = 0; got.push("Kuota direset"); }
     if(d.exp){ const e0=(await get(ref(db,'users/'+uid+'/exp'))).val()||0, e1=e0+d.exp; upd.exp=e1; if(!d.rank) upd.rank=rankFromExp(e1).n; got.push("+"+d.exp+" EXP"); }
     if(Object.keys(upd).length) await update(ref(db,'users/'+uid), upd);
@@ -2546,7 +2747,7 @@ async function afterLogin(){
   if(RANKS.some(r=>r.n===u.rank)&&rr!==u.rank){ u.rank=rr; fix.rank=rr; }
   if(Object.keys(fix).length) update(ref(db,'users/'+uid),fix).catch(()=>{});
   refreshUserUI(); applySeason();
-  await refreshTop(); refreshUserUI(); setInterval(()=>refreshTop().then(refreshUserUI),90000);
+  await refreshTop(); refreshUserUI(); setInterval(()=>refreshTop().then(refreshUserUI),120000);
   if(document.getElementById('page-rank')&&!gid('page-rank').classList.contains('hidden')) renderRankPage();
 }
 
@@ -2570,15 +2771,15 @@ async function addExp(amount,key){
 
 // ---- Top 3 / Leaderboard ----
 async function fetchTop(n=10){
-  const sn=await get(query(ref(db,'users'),orderByChild('exp'),limitToLast(n)));
-  const a=[]; sn.forEach(c=>{const v=c.val(); if((v.exp||0)>0) a.push({id:c.key,username:v.username,pfp:v.pfp,rank:v.rank,exp:v.exp||0,vp:v.vp||0,access:v.access});});
-  return a.reverse();
+  const sn=await get(ref(db,'users')), o=sn.val()||{};
+  return Object.entries(o).map(([id,v])=>({id,username:v.username,pfp:v.pfp,rank:v.rank,exp:v.exp||0,vp:v.vp||0,access:v.access}))
+    .filter(x=>x.exp>0).sort((a,b)=>b.exp-a.exp).slice(0,n);
 }
 async function refreshTop(){ try{ topIds=(await fetchTop(3)).map(x=>x.id); }catch(e){} }
 async function renderLeaderboard(){
   const box=gid('lb-body'); gid('lb-season').textContent='Season '+seasonN;
   box.innerHTML='<div class="skel" style="margin:16px;height:220px"></div>';
-  let list=[]; try{ list=await fetchTop(10); topIds=list.slice(0,3).map(x=>x.id); }catch(e){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Gagal memuat</h3></div>'; return; }
+  let list=[]; try{ list=await fetchTop(10); topIds=list.slice(0,3).map(x=>x.id); }catch(e){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Gagal memuat</h3><p>'+escapeHtml(e.message||'Periksa koneksi')+'</p></div>'; return; }
   if(!list.length){ box.innerHTML='<div class="empty-state"><i class="fa-solid fa-trophy"></i><h3>Belum ada peringkat</h3><p>Chat, cari script, atau redeem kode untuk dapat EXP.</p></div>'; return; }
   const pod=(u,pos,size)=>u?`<div class="pod-col p${pos}">${pos===1?'<i class="fa-solid fa-trophy pod-trophy"></i>':''}${avatarHTML(u,size)}<div class="nm">${nameHTML(u)}</div><div class="xp">${nf(u.exp)} EXP</div><div class="pod-block">${pos}</div></div>`:'<div class="pod-col"></div>';
   const rows=list.slice(3).map((u,i)=>`<div class="lb-row${u.id===currentUser?.id?' me':''}" style="animation-delay:${i*.05}s"><div class="pos">${i+4}</div>${avatarHTML(u,38)}<div class="mid">${nameHTML(u)}</div><div class="xp">${nf(u.exp)}<small>EXP</small></div></div>`).join('');
@@ -2673,6 +2874,19 @@ window.stSeasonApply=async()=>{
   await set(ref(db,'settings/seasonMode'),{on,type,text,id:Date.now().toString(36),ts:Date.now(),by:currentUser.username});
   showToast(on?'Season mode aktif ('+type+')':'Season mode dimatikan','success');
 };
+window.stResetAll=async()=>{
+  if(!need(3)) return;
+  const v=await sxOpen({icon:'triangle-exclamation',title:'Reset Semua Database',text:'Semua data kecuali akun & role akan dihapus. Tidak bisa dibatalkan.\nKetik RESET untuk melanjutkan.',input:'Ketik RESET',ok:'Reset',cancel:true});
+  if(v===null) return; if(v!=='RESET') return showToast('Konfirmasi salah, dibatalkan','error');
+  try{
+    const all=(await get(ref(db,'users'))).val()||{}, upd={};
+    for(const id of Object.keys(all)){ upd[id+'/exp']=0; upd[id+'/rank']='Rookie'; upd[id+'/vp']=null; upd[id+'/bonusQuota']=0; upd[id+'/premiumUsedToday']=0; upd[id+'/mutedUntil']=null; upd[id+'/scriptsViewed']=0; }
+    if(Object.keys(upd).length) await update(ref(db,'users'),upd);
+    await Promise.all(['chats','blogs','blog_comments','redeem_codes','online','warnings','quota_log','settings/broadcast','settings/seasonMode'].map(x=>remove(ref(db,x))));
+    await set(ref(db,'settings/season'),{n:1,ts:Date.now()});
+    topIds=[]; showToast('Database direset. Memuat ulang...','success'); setTimeout(()=>location.reload(),1500);
+  }catch(e){ showToast('Gagal reset: '+e.message,'error'); }
+};
 window.stSeasonNext=async()=>{
   if(!need(3)) return;
   if(!await showConfirm('Naikkan Season','Season '+seasonN+' → '+(seasonN+1)+'.\nSemua EXP & rank direset ke Rookie dan Global Chat dihapus. User Nova Prix mendapat badge VP. Tidak bisa dibatalkan.','Reset Semua',true)) return;
@@ -2689,6 +2903,86 @@ window.stSeasonNext=async()=>{
   }catch(e){ showToast('Gagal: '+e.message,'error'); }
 };
 
+// ── TOOLS ──
+// Ganti NAMA_TOOLS, DESK_SINGKAT, DEKS_PANJANG di bawah ini sesuai kebutuhan.
+// Mau tambah tools lain? Salin satu blok {...} dan beri id berbeda.
+const TOOLS=[
+  { id:'tool1', icon:'screwdriver-wrench', color:'#3b82f6', name:'Bypass Delta | YumzBypass', short:'Bypass link Delta instan dengan terminal tools YumzzBypass. Tempel URL, eksekusi, dapatkan original link. Sistem Global Key 150 kuota/hari reset jam 00:00 WIB. By Yummy', long:'YumzzBypass adalah antarmuka terminal cerdas untuk bypass tautan Delta secara instan dan efisien. Mengusung tema gelap minimalis dengan animasi jaringan partikel interaktif, panel ini memberikan pengalaman visual layaknya console cyber profesional. Terintegrasi langsung dengan API gateway Delta Bypasser, pengguna dapat mengekstrak original URL, ticket, dan key hanya dengan menempelkan tautan target. Untuk menjaga stabilitas dan mencegah penyalahgunaan, YumzzBypass menerapkan sistem Global Key: token akses kolektif dengan kuota 150 eksekusi per hari yang berlaku untuk semua pengguna dan di-reset otomatis setiap pukul 00:00 WIB. Setiap proses eksekusi tercatat real-time di terminal log untuk transparansi penuh. Dibangun dengan antarmuka responsif, animasi canvas ringan, serta sinkronisasi database real-time. Bypass tools by Yummy', url:'delta.html' }
+];
+function renderTools(){
+  gid('tools-list').innerHTML=TOOLS.map(t=>`<div class="ti" onclick="openTool('${escapeHtml(t.id)}')"><div class="ti-ico" style="--c:${t.color}"><i class="fa-solid fa-${t.icon}"></i></div><div class="ti-main"><div class="ti-name">${escapeHtml(t.name)}</div><div class="ti-desc">${escapeHtml(t.short)}</div></div><i class="fa-solid fa-chevron-right ti-arrow"></i></div>`).join('');
+}
+window.openTool=function(id){
+  const t=TOOLS.find(x=>x.id===id); if(!t) return;
+  gid('tool-body').innerHTML=`<div class="tm"><div class="tm-ico" style="--c:${t.color}"><i class="fa-solid fa-${t.icon}"></i></div>
+    <h2>${escapeHtml(t.name)}</h2><p class="tm-short">${escapeHtml(t.short)}</p>
+    <div class="tm-label"><i class="fa-solid fa-circle-info"></i> Tentang tools ini</div>
+    <div class="tm-long">${escapeHtml(t.long)}</div>
+    <div class="sm-actions" style="margin-top:20px"><button class="btn btn-outline w-full" onclick="closeTool()">Tutup</button><button class="btn w-full" onclick="location.href='${escapeHtml(t.url)}'"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button></div></div>`;
+  gid('tool-modal').classList.add('active');
+};
+window.closeTool=()=>gid('tool-modal').classList.remove('active');
+renderTools();
+
+// ── QUOTA KEY ──
+function quotaLogPush(e){
+  if(!currentUser||!currentUser.id) return;
+  push(ref(db,'quota_log/'+currentUser.id),Object.assign({ts:Date.now()},e)).catch(()=>{});
+}
+const QK_FAQ=[
+ {i:'circle-question',t:'Apa itu Quota Key?',b:'Quota Key adalah "tiket" untuk membuka script Premium. Script Premium tidak langsung bisa dipakai: kodenya terkunci sampai kamu menekan tombol Unlock, dan setiap Unlock memakai 1 key. Script Free tidak memakai key sama sekali.'},
+ {i:'lock-open',t:'Cara kerja Unlock',b:'1. Buka script Premium. Kodenya terkunci dan tidak memakai key.\n2. Cek status Working atau Patched di halaman detail.\n3. Tekan Unlock Script. Saat itu 1 key terpotong dan kodenya terbuka.\n4. Salin atau download script-nya.\n\nMembuka detail script saja tidak memotong key. Key hanya terpotong saat kamu menekan Unlock.'},
+ {i:'clock-rotate-left',t:'Jatah harian dan reset',b:'Setiap user mendapat 3 key per hari. Jatah direset otomatis setiap pukul 00.00 UTC (07.00 WIB). Key harian yang tidak terpakai tidak menumpuk ke hari berikutnya.'},
+ {i:'gem',t:'Bonus Key',b:'Bonus Key adalah key tambahan di luar jatah harian. Bonus Key baru dipakai setelah jatah harian habis, dan tidak ikut direset tiap hari. Cara mendapatkannya: redeem code dari admin atau event komunitas.'},
+ {i:'infinity',t:'Role dengan key tanpa batas',b:'Role VIP, VVIP, VVIP+, Moderator, Admin, dan Owner bebas unlock tanpa memakai key. Unlock tetap harus ditekan dan tetap tercatat di riwayat. Role Premium dan Standar tetap memakai jatah 3 key per hari.'},
+ {i:'repeat',t:'Buka ulang script yang sama',b:'Script yang sudah kamu unlock hari ini bisa dibuka lagi tanpa memotong key. Catatan ini tersimpan di perangkat yang kamu pakai, jadi kalau kamu ganti HP atau menghapus data aplikasi, unlock ulang akan memotong key lagi.'},
+ {i:'shield-halved',t:'Hal yang perlu diperhatikan',b:'Key yang sudah terpakai tidak dikembalikan otomatis. Pastikan memeriksa status Working atau Patched sebelum menekan Unlock. Riwayat di halaman ini menampilkan 50 aktivitas terakhir. Jika ada kejanggalan, hubungi admin lewat saluran resmi di halaman About.'}
+];
+function qkCountdown(){
+  const n=new Date(), t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)-n.getTime();
+  if(t<=1000){ renderQuotaPage(); return; }
+  const h=Math.floor(t/3600000), m=Math.floor(t%3600000/60000), sec=Math.floor(t%60000/1000);
+  const el=gid('qk-cd'); if(el) el.textContent=[h,m,sec].map(x=>String(x).padStart(2,'0')).join(':');
+}
+const QK_TYPE={
+  daily:{i:'key',c:'#f97316',l:'Key Harian',v:()=>'-1 Key'},
+  bonus:{i:'gem',c:'#a855f7',l:'Bonus Key',v:()=>'-1 Bonus'},
+  unlimited:{i:'infinity',c:'#3b82f6',l:'Role Unlimited',v:()=>'Gratis'},
+  redeem:{i:'ticket',c:'#22c55e',l:'Redeem Code',v:e=>'+'+(e.amount||0)+' Bonus'}
+};
+async function renderQuotaPage(){
+  const u=currentUser; if(!u) return;
+  checkDailyQuota();
+  const unl=hasUnlimitedQuota(), used=u.premiumUsedToday||0, left=Math.max(0,3-used), bonus=u.bonusQuota||0;
+  const keys=[0,1,2].map(i=>`<i class="fa-solid fa-key ${i<left?'on':''}"></i>`).join('');
+  const hero=`<div class="qk-hero">
+    <div class="qk-top"><div class="qk-ico"><i class="fa-solid fa-${unl?'infinity':'key'}"></i></div>
+      <div class="qk-main"><div class="qk-lbl">${unl?'Quota Key · '+escapeHtml(u.access):'Sisa Key Hari Ini'}</div>
+      <div class="qk-num">${unl?'Unlimited':left+'<small>/3</small>'}</div></div>
+      <div class="qk-reset"><span id="qk-cd">--:--:--</span><small>reset harian</small></div></div>
+    ${unl?'':`<div class="qk-keys">${keys}</div>`}
+    <div class="qk-bonus"><i class="fa-solid fa-gem"></i> Bonus Key<b>${bonus}</b></div></div>`;
+  const stats=`<div class="qk-grid"><div><i class="fa-solid fa-fire"></i><b>${unl?'-':used}</b><span>Terpakai hari ini</span></div><div><i class="fa-solid fa-gem"></i><b>${bonus}</b><span>Bonus Key</span></div><div><i class="fa-solid fa-lock-open"></i><b id="qk-total">...</b><span>Total unlock</span></div></div>`;
+  const faq=QK_FAQ.map((f,i)=>`<details class="qk-faq"${i===0?' open':''}><summary><i class="fa-solid fa-${f.i}"></i><span>${f.t}</span><i class="fa-solid fa-chevron-down qk-chev"></i></summary><div class="qk-ans">${escapeHtml(f.b)}</div></details>`).join('');
+  gid('quota-body').innerHTML=hero+stats+
+    `<div class="section-header"><h3><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</h3></div><div class="qk-hist" id="qk-hist"><div class="skel" style="height:64px"></div></div>`+
+    `<div class="section-header"><h3><i class="fa-solid fa-book-open"></i> Penjelasan Lengkap</h3></div><div class="qk-faqs">${faq}</div>`;
+  qkCountdown(); clearInterval(window.qkTimer); window.qkTimer=setInterval(qkCountdown,1000);
+  try{
+    const o=(await get(ref(db,'quota_log/'+u.id))).val()||{};
+    const all=Object.values(o).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    const unlocks=all.filter(x=>x.type!=='redeem').length;
+    const tot=gid('qk-total'); if(tot) tot.textContent=unlocks;
+    const box=gid('qk-hist'); if(!box) return;
+    box.innerHTML=all.slice(0,50).map((e,i)=>{
+      const t=QK_TYPE[e.type]||QK_TYPE.daily;
+      const title=e.type==='redeem'?'Redeem '+escapeHtml(e.code||'kode'):'Unlock: '+escapeHtml(e.title||e.slug||'script');
+      const when=new Date(e.ts||0).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+      return `<div class="qk-row" style="animation-delay:${Math.min(i,8)*.04}s"><div class="qk-ri" style="--c:${t.c}"><i class="fa-solid fa-${t.i}"></i></div><div class="qk-rm"><div class="qk-rt">${title}</div><div class="qk-rs">${t.l} · ${when}</div></div><span class="qk-rv" style="color:${t.c}">${t.v(e)}</span></div>`;
+    }).join('')||'<div class="st-empty">Belum ada riwayat. Riwayat muncul setelah kamu unlock script atau redeem kode.</div>';
+  }catch(e){ const box=gid('qk-hist'); if(box) box.innerHTML='<div class="st-empty">Gagal memuat riwayat</div>'; }
+}
+
 // ── RIPPLE TOMBOL ──
 document.addEventListener('click',e=>{
   const b=e.target.closest('.btn,.btn-full,.pa-btn,.st-btn,.stab,.sx-b,.chat-send,.admin-row button');
@@ -2703,13 +2997,18 @@ document.addEventListener('click',e=>{
 // Kasih delay minimum biar animasi splash kebaca (nggak kedip sekilas doang
 // kalau koneksi/Firebase-nya cepat), tapi tetep nunggu initApp() beneran kelar
 // kalau ternyata lebih lama (misal koneksi lambat) sebelum di-fade-out.
-function hideBootSplash(){
-  const el=document.getElementById('boot-splash');
-  if(!el) return;
-  el.classList.add('boot-hide');
-  setTimeout(()=>el.remove(), 500);
+const bsMsgs=['Menyiapkan aplikasi...','Menghubungkan ke server...','Memuat data akun...','Hampir selesai...'];
+let bsP=0, bsI=0;
+const bsTimer=setInterval(()=>{ bsP+=(94-bsP)*.045; const f=document.getElementById('bs-fill'); if(f){ f.style.width=bsP.toFixed(1)+'%'; document.getElementById('bs-pct').textContent=Math.floor(bsP)+'%'; } },100);
+const bsMsgTimer=setInterval(()=>{ const m=document.getElementById('bs-msg'); if(!m) return; m.style.opacity=0; setTimeout(()=>{ m.textContent=bsMsgs[Math.min(++bsI,bsMsgs.length-1)]; m.style.opacity=1; },180); },1050);
+async function hideBootSplash(){
+  clearInterval(bsTimer); clearInterval(bsMsgTimer);
+  const el=document.getElementById('boot-splash'); if(!el) return;
+  const f=document.getElementById('bs-fill'); if(f){ f.style.width='100%'; document.getElementById('bs-pct').textContent='100%'; document.getElementById('bs-msg').textContent='Siap!'; }
+  await new Promise(r=>setTimeout(r,550));
+  el.classList.add('boot-hide'); setTimeout(()=>el.remove(),750);
 }
-Promise.all([ initApp(), new Promise(res=>setTimeout(res,900)) ])
+Promise.all([ initApp(), new Promise(res=>setTimeout(res,4000)) ])
   .catch(e=>console.error('Boot error:',e))
   .finally(hideBootSplash);
 </script>
