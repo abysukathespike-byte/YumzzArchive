@@ -885,6 +885,86 @@ header{padding:10px 16px}
 .qk-chev{font-size:11px;color:var(--muted);transition:transform .25s}
 .qk-faq[open] .qk-chev{transform:rotate(180deg)}
 .qk-ans{padding:0 14px 14px 44px;font-size:12.5px;color:#bdbdbd;line-height:1.75;white-space:pre-wrap;word-break:break-word;animation:rise .3s both}
+
+/* ── V8 ── */
+.about-section .team-card+.team-card{margin-top:10px}
+.pfp-avatar{position:relative;width:76px;height:76px;border-radius:50%;padding:0;flex-shrink:0;cursor:pointer}
+.pfp-avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--border2);display:block}
+.pfp-cam{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid var(--bg)}
+.pfp-btn2{padding:10px 16px;border-radius:10px;border:1px solid var(--border2);background:var(--card2);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.pfp-btn2:disabled{opacity:.5}
+/* reply & tag */
+.chat-input-wrap{position:relative;flex-wrap:wrap}
+.reply-bar{flex:0 0 100%;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--border2);animation:rise .25s both}
+.reply-bar.hidden{display:none}
+.rb-line{width:3px;align-self:stretch;border-radius:3px;background:var(--blue)}
+.rb-txt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:12px}
+.rb-txt b{font-size:11.5px;color:var(--blue)}.rb-txt span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reply-bar button{width:28px;height:28px;color:var(--muted)}
+.mention-box{position:absolute;left:14px;right:14px;bottom:calc(100% - 6px);background:#0d0d0d;border:1px solid var(--border2);border-radius:14px;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.6);z-index:5;animation:rise .2s both}
+.mention-box.hidden{display:none}
+.mn-item{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--border)}
+.mn-item:last-child{border:none}.mn-item:active{background:var(--card2)}
+.chat-msg .quote{margin:4px 0 6px;padding:6px 10px;border-left:3px solid var(--blue);background:rgba(255,255,255,.05);border-radius:8px;font-size:11.5px;cursor:pointer;display:flex;flex-direction:column}
+.quote b{color:var(--blue);font-size:11px}
+.quote span{color:#aaa;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mention{color:#7db8ff;font-weight:700;background:rgba(59,130,246,.14);border-radius:5px;padding:0 3px}
+.chat-msg.tagged{box-shadow:0 0 0 1px rgba(59,130,246,.55),0 0 18px rgba(59,130,246,.18)}
+.msg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.msg-foot .msg-time{margin:0}
+.msg-reply{color:var(--muted);font-size:11px;padding:4px 7px;border-radius:7px;opacity:.75}
+.msg-reply:active{background:rgba(255,255,255,.1)}
+.chat-row.flash .chat-msg{animation:flash 1.3s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px #fff}}
+/* private chat */
+.pc-view{display:flex;flex-direction:column;height:100%;min-height:0}
+.pc-view.hidden{display:none}
+.pc-scroll{flex:1;overflow-y:auto;padding:6px 16px 24px}
+.pc-sec{font-size:12px;font-weight:700;color:var(--muted);margin:10px 2px 8px}
+.pc-row{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--border2);border-radius:14px;margin-bottom:8px;cursor:pointer;animation:rise .35s both;transition:transform .15s}
+.pc-row:active{transform:scale(.98)}
+.pc-row .mid{flex:1;min-width:0}
+.pc-row .nm{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-row .last{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-row .meta{text-align:right;font-size:10.5px;color:var(--muted);flex-shrink:0}
+.unread-badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:auto;margin-right:8px}
+.unread-badge.hidden,.sb-dot.hidden{display:none}
+.pc-peer{display:flex;align-items:center;gap:10px;min-width:0}
+.pc-peer .pn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-peer .ps{font-size:11px;color:var(--muted)}
+.sb-dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:auto}
+/* unlock panel */
+.sm-code.locked{min-height:310px;padding:0}
+.sm-code.locked .sm-codetxt{padding:16px}
+.sm-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 16px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.86));backdrop-filter:blur(3px)}
+.lk-ring{width:54px;height:54px;border-radius:50%;background:#1a0f00;border:1px solid #6b3a00;color:var(--orange);font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(249,115,22,.08);animation:lkpulse 2.4s ease-in-out infinite}
+@keyframes lkpulse{50%{box-shadow:0 0 0 13px rgba(249,115,22,0)}}
+.sm-lock b{font-size:15px}.lk-sub{font-size:12px;color:var(--muted)}
+.lk-cost{display:flex;flex-direction:column;align-items:center;gap:9px;margin:4px 0 2px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border2)}
+.lk-keys{display:flex;gap:8px}
+.lk-keys i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;background:#101010;border:1px solid var(--border2);color:#333}
+.lk-keys i.on{background:#1a0f00;border-color:#6b3a00;color:var(--orange)}
+.lk-txt{font-size:12px;color:#cfcfcf}.lk-txt b{color:#fff}
+.sm-unlock{width:100%;max-width:290px;justify-content:center;margin-top:4px}
+.sm-unlock em{font-style:normal;font-size:10.5px;padding:2px 8px;border-radius:7px;background:rgba(0,0,0,.14);margin-left:4px}
+.sm-unlock.alt{background:var(--card2);color:var(--text);border:1px solid var(--border2);animation:none}
+.sm-lock small{font-size:10.5px;color:var(--muted)}
+.sm-ok{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#001a09;border:1px solid #004d1a;color:var(--green);font-size:12.5px;font-weight:600;margin-bottom:12px;animation:pop .4s both}
+
+/* ── V9: bubble chat lebih ringkas ── */
+.chat-messages{gap:2px;padding:10px 12px 6px}
+.chat-row{gap:7px;max-width:86%;padding-top:10px}
+.chat-row .chat-msg{padding:6px 10px;border-radius:12px;font-size:12.5px;line-height:1.4;box-shadow:none}
+.chat-row.in .chat-msg{border-bottom-left-radius:4px}
+.chat-row.out .chat-msg{border-bottom-right-radius:4px}
+.chat-row .msg-name{font-size:11px;margin-bottom:2px;line-height:1.3}
+.chat-row .msg-name .bdg{font-size:8px;padding:1px 4px;margin-left:3px;gap:2px}
+.chat-row .msg-foot{margin-top:1px;gap:8px}
+.chat-row .msg-time{font-size:9px;margin-top:2px}
+.chat-row .msg-reply{font-size:10px;padding:2px 5px;opacity:.55}
+.chat-row .chat-msg .quote{margin:3px 0 4px;padding:4px 8px;font-size:11px;border-radius:7px}
+.chat-row .mention{padding:0 2px}
+.bot-av{width:30px;height:30px;font-size:12px}
 </style>
 </head>
 <body>
@@ -1110,6 +1190,7 @@ header{padding:10px 16px}
         <div class="sosial-item" onclick="openSosial('private')">
           <div class="sosial-icon" style="background:#0a0f1a;border:1px solid #1e3a5f"><i class="fa-solid fa-comments" style="color:var(--blue)"></i></div>
           <div class="sosial-info"><h3>Private Chat</h3><p>Chat pribadi dengan pengguna lain</p></div>
+          <span class="unread-badge hidden" id="pc-badge"></span>
           <i class="fa-solid fa-chevron-right sosial-arrow"></i>
         </div>
         <div class="sosial-item" style="opacity:.6">
@@ -1130,22 +1211,32 @@ header{padding:10px 16px}
         <div class="chat-empty"><i class="fa-regular fa-comment-dots"></i><p>Jadilah yang pertama chat!</p></div>
       </div>
       <div class="chat-input-wrap">
-        <input class="chat-input" id="global-chat-input" placeholder="Tulis pesan..." maxlength="300">
+        <div class="reply-bar hidden" id="reply-bar"><div class="rb-line"></div><div class="rb-txt"><b id="rb-name"></b><span id="rb-text"></span></div><button type="button" onclick="cancelReply()" aria-label="Batal balas"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="mention-box hidden" id="mention-box"></div>
+        <input class="chat-input" id="global-chat-input" placeholder="Tulis pesan... (@ untuk tag)" maxlength="300" autocomplete="off">
         <button class="chat-send" onclick="sendGlobalChat()"><i class="fa-solid fa-paper-plane"></i></button>
       </div>
     </div>
     <!-- Private Chat -->
-    <div id="page-private-chat" class="hidden" style="display:flex;flex-direction:column">
-      <div class="chat-header">
-        <div class="chat-back" onclick="closeSosial()"><i class="fa-solid fa-arrow-left"></i></div>
-        <div class="chat-title-wrap"><h3>Private Chat</h3><p>Pesan pribadi</p></div>
+    <div id="page-private-chat" class="hidden">
+      <div id="pc-list-view" class="pc-view">
+        <div class="chat-header">
+          <div class="chat-back" onclick="closeSosial()"><i class="fa-solid fa-arrow-left"></i></div>
+          <div class="chat-title-wrap"><h3>Private Chat</h3><p>Pesan pribadi</p></div>
+        </div>
+        <div class="pc-search"><i class="fa-solid fa-search"></i><input id="pc-search" placeholder="Cari pengguna..." oninput="pcSearch()" autocomplete="off"></div>
+        <div class="pc-scroll" id="pc-list"></div>
       </div>
-      <div class="pc-search"><i class="fa-solid fa-search"></i><input placeholder="Cari pengguna..."></div>
-      <div class="pc-coming">
-        <div class="coming-icon"><i class="fa-solid fa-comments"></i></div>
-        <h3>Private Chat</h3>
-        <p>Fitur ini sedang dalam pengembangan. Segera hadir dengan pengalaman chat yang lebih lengkap dan aman.</p>
-        <span class="coming-badge"><i class="fa-solid fa-code"></i> In Development</span>
+      <div id="pc-room-view" class="pc-view hidden">
+        <div class="chat-header">
+          <div class="chat-back" onclick="pcCloseRoom()"><i class="fa-solid fa-arrow-left"></i></div>
+          <div id="pc-peer" class="chat-title-wrap pc-peer"></div>
+        </div>
+        <div class="chat-messages" id="pc-messages"></div>
+        <div class="chat-input-wrap">
+          <input class="chat-input" id="pc-input" placeholder="Tulis pesan..." maxlength="500" autocomplete="off">
+          <button class="chat-send" onclick="pcSend()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
       </div>
     </div>
   </div>
@@ -1185,11 +1276,12 @@ header{padding:10px 16px}
     </div>
     <div class="about-section"><h3><i class="fa-solid fa-users-gear"></i> Tim &amp; Developer</h3>
       <div class="team-card"><div class="team-avatar"><i class="fa-solid fa-code"></i></div><div class="team-info"><div class="team-name">Yummy</div><div class="team-role">Head Developer</div></div><i class="fa-solid fa-circle-check" style="margin-left:auto;color:var(--blue)"></i></div>
+      <div class="team-card"><div class="team-avatar"><i class="fa-solid fa-crown"></i></div><div class="team-info"><div class="team-name">Hanzz</div><div class="team-role">Founder Share Script</div></div><i class="fa-solid fa-circle-check" style="margin-left:auto;color:var(--yellow)"></i></div>
     </div>
     <div class="about-section"><h3><i class="fa-brands fa-whatsapp"></i> Saluran WhatsApp</h3>
-      <a href="https://whatsapp.com/channel/0029VbD9HztKrWQuuymMCU0w" target="_blank" class="channel-btn"><i class="fa-brands fa-whatsapp"></i><div class="ch-info"><div class="ch-name">Saluran Info</div><div class="ch-desc">Update &amp; pengumuman terbaru</div></div><i class="fa-solid fa-external-link-alt" style="color:var(--muted);font-size:12px"></i></a>
+      
       <a href="https://whatsapp.com/channel/0029Vb9YhtWBA1f2lGZWta2l" target="_blank" class="channel-btn"><i class="fa-brands fa-whatsapp"></i><div class="ch-info"><div class="ch-name">Share Script Otomatis</div><div class="ch-desc">Script Roblox auto-drop 24 jam</div></div><i class="fa-solid fa-external-link-alt" style="color:var(--muted);font-size:12px"></i></a>
-      <a href="https://whatsapp.com/channel/0029VbD2pbG5q08hOC7U2e0J" target="_blank" class="channel-btn"><i class="fa-brands fa-whatsapp"></i><div class="ch-info"><div class="ch-name">All Script Free 2</div><div class="ch-desc">Koleksi script gratis lengkap</div></div><i class="fa-solid fa-external-link-alt" style="color:var(--muted);font-size:12px"></i></a>
+      <a href="https://whatsapp.com/channel/0029VbD2pbG5q08hOC7U2e0J" target="_blank" class="channel-btn"><i class="fa-brands fa-whatsapp"></i><div class="ch-info"><div class="ch-name">All Script Free 3</div><div class="ch-desc">Koleksi script gratis lengkap</div></div><i class="fa-solid fa-external-link-alt" style="color:var(--muted);font-size:12px"></i></a>
     </div>
     <div class="about-section">
       <div class="about-stats">
@@ -1259,7 +1351,7 @@ header{padding:10px 16px}
     <div class="sb-list">
       <div class="sb-item active" data-p="home" onclick="switchPage('home')"><i class="fa-solid fa-house"></i>Home</div>
       <div class="sb-item" data-p="vault" onclick="switchPage('vault')"><i class="fa-solid fa-box-archive"></i>Vault</div>
-      <div class="sb-item" data-p="sosial" onclick="switchPage('sosial')"><i class="fa-solid fa-users"></i>Sosial</div>
+      <div class="sb-item" data-p="sosial" onclick="switchPage('sosial')"><i class="fa-solid fa-users"></i>Sosial<span class="sb-dot hidden" id="sb-dot"></span></div>
       <div class="sb-item" data-p="rank" onclick="switchPage('rank')"><i class="fa-solid fa-ranking-star"></i>Rank</div>
       <div class="sb-item" data-p="leaderboard" onclick="switchPage('leaderboard')"><i class="fa-solid fa-trophy"></i>Leaderboard</div>
       <div class="sb-item" data-p="quota" onclick="switchPage('quota')"><i class="fa-solid fa-key"></i>Quota Key</div>
@@ -1282,11 +1374,12 @@ header{padding:10px 16px}
     <div class="form-group">
       <label>Foto Profil</label>
       <div class="pfp-up">
-        <img id="set-pfp-preview" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt="">
-        <div><label class="pfp-btn"><i class="fa-solid fa-camera"></i> Ganti Foto<input type="file" id="pfp-file" accept="image/*" onchange="pickPfp(this)"></label>
-        <div class="form-hint" id="pfp-hint">JPG/PNG, maks 5MB</div></div>
+        <button type="button" class="pfp-avatar" onclick="document.getElementById('pfp-file').click()" aria-label="Ganti foto profil"><img id="set-pfp-preview" src="https://ui-avatars.com/api/?name=U&background=111&color=fff&size=80" alt=""><span class="pfp-cam"><i class="fa-solid fa-camera"></i></span></button>
+        <div><button type="button" class="pfp-btn2" id="pfp-btn" onclick="document.getElementById('pfp-file').click()"><i class="fa-solid fa-image"></i> Pilih Foto</button>
+        <div class="form-hint" id="pfp-hint">JPG atau PNG. Foto langsung diterapkan.</div></div>
       </div>
-            <input type="hidden" id="set-pfp">
+      <input type="file" id="pfp-file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="pickPfp(this)">
+      <input type="hidden" id="set-pfp">
     </div>
     <div class="form-group">
       <label>Username</label>
@@ -1812,7 +1905,7 @@ function compressImage(file,max,q){return new Promise((res,rej)=>{
   img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q));};
   img.onerror=()=>rej(new Error('Gambar tidak bisa dibaca'));img.src=u;});}
 async function uploadImage(file,max=1000){
-  if(!file||!file.type.startsWith('image/')) throw new Error('File harus berupa gambar');
+  if(!file||!(file.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name||''))) throw new Error('File harus berupa gambar');
   if(file.size>8*1024*1024) throw new Error('Ukuran maks 8MB');
   try{
     const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),15000);
@@ -1825,15 +1918,23 @@ async function uploadImage(file,max=1000){
   return await compressImage(file,max,.72);
 }
 window.pickPfp=async function(inp){
-  const f=inp.files[0]; if(!f) return;
-  const hint=document.getElementById('pfp-hint'); hint.textContent='Mengupload...';
+  const f=inp.files&&inp.files[0]; if(!f||!currentUser) return;
+  const hint=document.getElementById('pfp-hint'), btn=document.getElementById('pfp-btn');
+  hint.textContent='Mengupload foto...'; btn.disabled=true;
   try{
     const url=await uploadImage(f,256);
+    await update(ref(db,'users/'+currentUser.id),{pfp:url});
+    currentUser.pfp=url;
     document.getElementById('set-pfp').value=url;
     document.getElementById('set-pfp-preview').src=url;
-    hint.textContent='Foto siap. Tekan Simpan Perubahan.';
-  }catch(e){hint.textContent='JPG/PNG, maks 5MB';showToast(e.message,'error');}
-  inp.value='';
+    refreshUserUI();
+    hint.textContent='Foto profil diperbarui.';
+    showToast('Foto profil diperbarui','success');
+  }catch(e){
+    hint.textContent='Gagal upload. Coba foto lain.';
+    showToast('Gagal upload: '+(e.message||'coba lagi'),'error');
+  }
+  btn.disabled=false; inp.value='';
 };
 
 // ── BLOG / ARTIKEL ──
@@ -2188,9 +2289,7 @@ function renderScriptDetail(d,code,locked,justUnlocked){
   const sh=document.querySelector(".sm-sheet"); sh.classList.toggle("prem",prem); sh.classList.toggle("free",!prem);
   const desc=(d.description||d.desc||"").toString().trim();
   const codeBox=locked
-    ?`<div class="sm-code locked"><div class="sm-codetxt">${hlLua('loadstring(game:HttpGet("https://rscripts.net/raw/xxxxxxxxxxxx"))()')}</div>
-       <div class="sm-lock"><i class="fa-solid fa-lock"></i><b>Script Premium Terkunci</b><span>${escapeHtml(quotaInfo())}</span>
-       <button class="sm-unlock" onclick="unlockScript()"><i class="fa-solid fa-lock-open"></i> Unlock Script</button></div></div>`
+    ?`<div class="sm-code locked"><div class="sm-codetxt">${hlLua('loadstring(game:HttpGet("https://rscripts.net/raw/xxxxxxxxxxxx"))()\nlocal a = "xxxxxxxxxxxxxxxxxxxx"\nlocal b = "xxxxxxxxxxxxxxxx"')}</div>${lockPanel()}</div>`
     :`<div class="sm-code${justUnlocked?" reveal":""}"><div class="sm-codetxt" id="m-code">${hlLua(code)}</div></div>`;
   document.getElementById("sm-body").innerHTML=`
     <div class="sm-hero"><img class="sm-bg" src="${img}" alt=""><img class="sm-img" src="${img}" alt="" onerror="this.src='${fb}'">
@@ -2208,6 +2307,7 @@ function renderScriptDetail(d,code,locked,justUnlocked){
         <div><i class="fa-regular fa-calendar"></i><b>${escapeHtml(date)}</b><span>Update</span></div>
       </div>
       ${desc?`<div class="sm-desc" id="sm-desc" onclick="this.classList.toggle('open')">${escapeHtml(desc)}<span class="sm-more">Selengkapnya <i class="fa-solid fa-chevron-down"></i></span></div>`:""}
+      ${justUnlocked?'<div class="sm-ok"><i class="fa-solid fa-circle-check"></i> Script terbuka. Selamat menikmati!</div>':""}
       <div class="sm-code-head"><span><i class="fa-solid fa-terminal"></i> Loadstring</span><span class="sm-lua">LUA</span></div>
       ${codeBox}
       <div class="sm-actions">
@@ -2279,12 +2379,14 @@ window.openSosial = function(type) {
     listenGlobalChat();
   } else {
     document.getElementById("page-private-chat").classList.remove("hidden");
+    openPrivateHome();
   }
 }
 window.closeSosial = function() {
   document.getElementById("sosial-menu-view").classList.remove("hidden");
   document.getElementById("page-global-chat").classList.add("hidden");
   document.getElementById("page-private-chat").classList.add("hidden");
+  pcCleanup(); cancelReply();
   if(globalChatListener){globalChatListener();globalChatListener=null;}
 }
 let chatSeen=new Set(), chatMsgs=[], usersCache={};
@@ -2292,19 +2394,35 @@ async function loadUsersCache(){
   try{ const o=(await get(ref(db,'users'))).val()||{}; usersCache={};
     for(const [id,v] of Object.entries(o)) usersCache[id]={id,username:v.username,pfp:v.pfp,rank:v.rank,access:v.access,vp:v.vp||0}; }catch(e){}
 }
+let mentionRe=null, replyTo=null;
+function buildMentionRe(){
+  const names=Object.values(usersCache).map(u=>u.username).filter(Boolean).sort((a,b)=>b.length-a.length);
+  if(!names.length){ mentionRe=null; return; }
+  mentionRe=new RegExp('@('+names.map(n=>escapeHtml(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9_])','gi');
+}
+function fmtMsg(t){
+  let h=escapeHtml(t);
+  if(mentionRe){ mentionRe.lastIndex=0; h=h.replace(mentionRe,m=>`<span class="mention">${m}</span>`); }
+  return h;
+}
 function renderChat(){
   const wrap=document.getElementById("global-messages"); if(!wrap) return;
   if(!chatMsgs.length){wrap.innerHTML=`<div class="chat-empty"><i class="fa-regular fa-comment-dots"></i><p>Jadilah yang pertama chat!</p></div>`;return;}
-  const first=chatSeen.size===0;
+  buildMentionRe();
+  const first=chatSeen.size===0, me=currentUser?.id, notes=[];
   wrap.innerHTML=chatMsgs.map(msg=>{
-    const isMe=msg.uid===currentUser?.id;
+    const isMe=msg.uid===me;
     const fresh=!first&&!chatSeen.has(msg.id); chatSeen.add(msg.id);
+    const tagged=!isMe&&((msg.mentions||[]).includes(me)||(msg.reply&&msg.reply.uid===me));
+    if(fresh&&tagged) notes.push(msg);
     const t=msg.ts?new Date(msg.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):"--:--";
     const u=Object.assign({username:msg.name||"User",rank:msg.rank,access:msg.access,id:msg.uid,vp:msg.vp},usersCache[msg.uid]||{});
-    const av=msg.bot?'<span class="bot-av"><i class="fa-solid fa-robot"></i></span>':avatarHTML(u,38);
+    const av=msg.bot?'<span class="bot-av"><i class="fa-solid fa-robot"></i></span>':avatarHTML(u,30);
     const nm=msg.bot?escapeHtml(msg.name||"Bot")+' <span class="bot-tag">BOT</span>':nameHTML(u);
-    return`<div class="chat-row ${isMe?"out":"in"}${fresh?" new":""}">${av}<div class="chat-msg ${isMe?"outgoing":"incoming"}${msg.bot?" bot":""}"><div class="msg-name">${nm}</div><div>${escapeHtml(msg.text)}</div><div class="msg-time">${t}</div></div></div>`;
+    const quote=msg.reply?`<div class="quote" onclick="jumpMsg('${escapeHtml(msg.reply.id)}')"><b>${escapeHtml(msg.reply.name||'User')}</b><span>${escapeHtml(msg.reply.text||'')}</span></div>`:'';
+    return`<div class="chat-row ${isMe?"out":"in"}${fresh?" new":""}" data-id="${escapeHtml(msg.id)}">${av}<div class="chat-msg ${isMe?"outgoing":"incoming"}${msg.bot?" bot":""}${tagged?" tagged":""}"><div class="msg-name">${nm}</div>${quote}<div class="mtxt">${fmtMsg(msg.text)}</div><div class="msg-foot"><span class="msg-time">${t}</span>${msg.bot?'':`<button class="msg-reply" onclick="setReply('${escapeHtml(msg.id)}')" aria-label="Balas"><i class="fa-solid fa-reply"></i></button>`}</div></div></div>`;
   }).join("");
+  notes.forEach(m=>showToast((m.name||'User')+((m.mentions||[]).includes(me)?' men-tag kamu':' membalas pesanmu'),'info'));
   requestAnimationFrame(()=>{wrap.scrollTop=wrap.scrollHeight;});
 }
 function listenGlobalChat() {
@@ -2334,7 +2452,11 @@ window.sendGlobalChat = async function() {
   }
   sending=true; inp.value="";
   try{
-    await push(ref(db,"chats/global"),{uid:currentUser.id,name:currentUser.username,rank:currentUser.rank||"Rookie",access:currentUser.access||"Standar",vp:currentUser.vp||0,text:txt,ts:Date.now()});
+    const payload={uid:currentUser.id,name:currentUser.username,rank:currentUser.rank||"Rookie",access:currentUser.access||"Standar",vp:currentUser.vp||0,text:txt,ts:Date.now()};
+    if(replyTo) payload.reply={id:replyTo.id,name:replyTo.name,text:replyTo.text,uid:replyTo.uid||""};
+    const mn=parseMentions(txt); if(mn.length) payload.mentions=mn;
+    await push(ref(db,"chats/global"),payload);
+    cancelReply(); gid("mention-box").classList.add("hidden");
     addExp(3,"chat");
     if(botCfg.enabled&&Date.now()-lastBot>8000){
       const low=txt.toLowerCase();
@@ -2560,6 +2682,7 @@ function sxOpen(o){return new Promise(res=>{
 });}
 
 function startExtras(){
+  startPrivateWatch();
   onValue(ref(db,'settings/chatLocked'),s=>{
     chatLocked=s.val()===true; const i=gid('global-chat-input'); if(!i) return;
     const lock=chatLocked&&!myLv(); i.disabled=lock; i.placeholder=lock?'Chat dikunci oleh staf':'Tulis pesan...';
@@ -2907,7 +3030,7 @@ window.stSeasonNext=async()=>{
 // Ganti NAMA_TOOLS, DESK_SINGKAT, DEKS_PANJANG di bawah ini sesuai kebutuhan.
 // Mau tambah tools lain? Salin satu blok {...} dan beri id berbeda.
 const TOOLS=[
-  { id:'tool1', icon:'screwdriver-wrench', color:'#3b82f6', name:'Bypass Delta | YumzBypass', short:'Bypass link Delta instan dengan terminal tools YumzzBypass. Tempel URL, eksekusi, dapatkan original link. Sistem Global Key 150 kuota/hari reset jam 00:00 WIB. By Yummy', long:'YumzzBypass adalah antarmuka terminal cerdas untuk bypass tautan Delta secara instan dan efisien. Mengusung tema gelap minimalis dengan animasi jaringan partikel interaktif, panel ini memberikan pengalaman visual layaknya console cyber profesional. Terintegrasi langsung dengan API gateway Delta Bypasser, pengguna dapat mengekstrak original URL, ticket, dan key hanya dengan menempelkan tautan target. Untuk menjaga stabilitas dan mencegah penyalahgunaan, YumzzBypass menerapkan sistem Global Key: token akses kolektif dengan kuota 150 eksekusi per hari yang berlaku untuk semua pengguna dan di-reset otomatis setiap pukul 00:00 WIB. Setiap proses eksekusi tercatat real-time di terminal log untuk transparansi penuh. Dibangun dengan antarmuka responsif, animasi canvas ringan, serta sinkronisasi database real-time. Bypass tools by Yummy', url:'delta.html' }
+  { id:'tool1', icon:'screwdriver-wrench', color:'#3b82f6', name:'NAMA_TOOLS', short:'DESK_SINGKAT', long:'DEKS_PANJANG', url:'delta.html' }
 ];
 function renderTools(){
   gid('tools-list').innerHTML=TOOLS.map(t=>`<div class="ti" onclick="openTool('${escapeHtml(t.id)}')"><div class="ti-ico" style="--c:${t.color}"><i class="fa-solid fa-${t.icon}"></i></div><div class="ti-main"><div class="ti-name">${escapeHtml(t.name)}</div><div class="ti-desc">${escapeHtml(t.short)}</div></div><i class="fa-solid fa-chevron-right ti-arrow"></i></div>`).join('');
@@ -2981,6 +3104,165 @@ async function renderQuotaPage(){
       return `<div class="qk-row" style="animation-delay:${Math.min(i,8)*.04}s"><div class="qk-ri" style="--c:${t.c}"><i class="fa-solid fa-${t.i}"></i></div><div class="qk-rm"><div class="qk-rt">${title}</div><div class="qk-rs">${t.l} · ${when}</div></div><span class="qk-rv" style="color:${t.c}">${t.v(e)}</span></div>`;
     }).join('')||'<div class="st-empty">Belum ada riwayat. Riwayat muncul setelah kamu unlock script atau redeem kode.</div>';
   }catch(e){ const box=gid('qk-hist'); if(box) box.innerHTML='<div class="st-empty">Gagal memuat riwayat</div>'; }
+}
+
+// ── REPLY & TAG GLOBAL CHAT ──
+window.setReply=function(id){
+  const m=chatMsgs.find(x=>x.id===id); if(!m) return;
+  replyTo={id:m.id,name:m.name||'User',text:String(m.text||'').slice(0,100),uid:m.uid};
+  gid('rb-name').textContent='Membalas '+replyTo.name; gid('rb-text').textContent=replyTo.text;
+  gid('reply-bar').classList.remove('hidden'); gid('global-chat-input').focus();
+};
+window.cancelReply=function(){ replyTo=null; const b=gid('reply-bar'); if(b) b.classList.add('hidden'); };
+window.jumpMsg=function(id){
+  const el=document.querySelector('#global-messages [data-id="'+id+'"]');
+  if(!el) return showToast('Pesan asli sudah tidak ada','info');
+  el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1400);
+};
+function parseMentions(text){
+  const low=text.toLowerCase(), ids=[];
+  for(const u of Object.values(usersCache)){
+    if(!u.username||u.id===currentUser.id) continue;
+    const t='@'+u.username.toLowerCase(), i=low.indexOf(t);
+    if(i>-1){ const nx=low[i+t.length]; if(!nx||!/[a-z0-9_]/.test(nx)) ids.push(u.id); }
+  }
+  return ids;
+}
+(function(){
+  const inp=gid('global-chat-input'), box=gid('mention-box');
+  function update(){
+    const v=inp.value, pos=inp.selectionStart==null?v.length:inp.selectionStart;
+    const m=v.slice(0,pos).match(/(^|\s)@([^\s@]{0,20})$/);
+    if(!m){ box.classList.add('hidden'); return; }
+    const q=m[2].toLowerCase();
+    const list=Object.values(usersCache).filter(u=>u.username&&u.id!==currentUser?.id&&u.username.toLowerCase().includes(q))
+      .sort((a,b)=>(a.username.toLowerCase().startsWith(q)?0:1)-(b.username.toLowerCase().startsWith(q)?0:1)).slice(0,5);
+    if(!list.length){ box.classList.add('hidden'); return; }
+    box.innerHTML=list.map(u=>`<div class="mn-item" data-name="${escapeHtml(u.username)}">${avatarHTML(u,28)}<span>${nameHTML(u)}</span></div>`).join('');
+    box.classList.remove('hidden');
+  }
+  inp.addEventListener('input',update); inp.addEventListener('click',update);
+  box.addEventListener('pointerdown',e=>{
+    e.preventDefault(); const it=e.target.closest('.mn-item'); if(!it) return;
+    const v=inp.value, pos=inp.selectionStart==null?v.length:inp.selectionStart;
+    const before=v.slice(0,pos).replace(/@([^\s@]{0,20})$/,'@'+it.dataset.name+' ');
+    inp.value=before+v.slice(pos); inp.focus(); inp.setSelectionRange(before.length,before.length);
+    box.classList.add('hidden');
+  });
+  // geser ke kanan untuk membalas
+  const area=gid('global-messages'); let sx=0, sy=0;
+  area.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  area.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=Math.abs(e.changedTouches[0].clientY-sy);
+    if(dx>70&&dy<30){ const row=e.target.closest('.chat-row'); if(row&&!row.querySelector('.bot-tag')) setReply(row.dataset.id); }
+  },{passive:true});
+})();
+
+// ── PRIVATE CHAT ──
+let pcPeer=null, pcUnsubRoom=null, pcConvs={}, pcRoomMsgs=[], pcSeen=new Set();
+const pcId=(a,b)=>[a,b].sort().join('__');
+const pcUser=id=>usersCache[id]||{id,username:(pcConvs[id]&&pcConvs[id].peerName)||'User'};
+const pcTime=ts=>{ if(!ts) return ''; const d=new Date(ts), n=new Date(); return d.toDateString()===n.toDateString()?d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('id-ID',{day:'numeric',month:'short'}); };
+async function openPrivateHome(){
+  gid('pc-list-view').classList.remove('hidden'); gid('pc-room-view').classList.add('hidden');
+  gid('pc-search').value=''; pcPeer=null;
+  gid('pc-list').innerHTML='<div class="skel" style="height:64px;margin-bottom:8px"></div><div class="skel" style="height:64px"></div>';
+  await loadUsersCache(); pcRenderList();
+}
+function pcRenderList(){
+  const box=gid('pc-list'); if(!box||!currentUser) return;
+  const q=gid('pc-search').value.trim().toLowerCase();
+  if(q){
+    const res=Object.values(usersCache).filter(u=>u.id!==currentUser.id&&(u.username||'').toLowerCase().includes(q)).slice(0,30);
+    box.innerHTML=res.length?`<div class="pc-sec">Hasil pencarian</div>`+res.map(u=>`<div class="pc-row" onclick="pcOpenRoom('${escapeHtml(u.id)}')">${avatarHTML(u,42)}<div class="mid"><div class="nm">${nameHTML(u)}</div><div class="last">Ketuk untuk mulai chat</div></div><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px"></i></div>`).join(''):'<div class="st-empty">Pengguna tidak ditemukan</div>';
+    return;
+  }
+  const items=Object.entries(pcConvs).map(([id,v])=>({id,...v})).filter(x=>x.ts).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  box.innerHTML=items.length?`<div class="pc-sec">Percakapan</div>`+items.map(c=>{ const u=pcUser(c.id); return `<div class="pc-row" onclick="pcOpenRoom('${escapeHtml(c.id)}')">${avatarHTML(u,42)}<div class="mid"><div class="nm">${nameHTML(u)}</div><div class="last">${escapeHtml(c.last||'')}</div></div><div class="meta">${pcTime(c.ts)}${c.unread?`<div class="unread-badge" style="margin:4px 0 0 auto">${c.unread>99?'99+':c.unread}</div>`:''}</div></div>`; }).join(''):
+    '<div class="empty-state" style="min-height:45vh"><i class="fa-regular fa-comments"></i><h3>Belum ada percakapan</h3><p>Cari pengguna di kolom atas untuk mulai chat pribadi.</p></div>';
+}
+window.pcSearch=()=>pcRenderList();
+window.pcOpenRoom=async function(uid){
+  if(!Object.keys(usersCache).length) await loadUsersCache();
+  const peer=pcUser(uid); pcPeer=peer; pcSeen=new Set(); pcRoomMsgs=[];
+  gid('pc-list-view').classList.add('hidden'); gid('pc-room-view').classList.remove('hidden');
+  gid('pc-peer').innerHTML=`${avatarHTML(peer,38)}<div style="min-width:0"><div class="pn">${nameHTML(peer)}</div><div class="ps">${escapeHtml((peer.rank||'Rookie')+' · '+(peer.access||'Standar'))}</div></div>`;
+  gid('pc-messages').innerHTML='<div class="chat-empty"><i class="fa-solid fa-circle-notch fa-spin"></i></div>';
+  if(pcUnsubRoom){pcUnsubRoom();pcUnsubRoom=null;}
+  const cid=pcId(currentUser.id,uid);
+  pcUnsubRoom=onValue(query(ref(db,'private_chats/'+cid+'/messages'),limitToLast(100)),snap=>{
+    pcRoomMsgs=[]; snap.forEach(c=>{pcRoomMsgs.push({id:c.key,...c.val()});});
+    pcRenderRoom();
+  },err=>showToast('Gagal memuat chat: '+err.message,'error'));
+  if(pcConvs[uid]&&pcConvs[uid].unread) update(ref(db,'user_chats/'+currentUser.id+'/'+uid),{unread:0}).catch(()=>{});
+  setTimeout(()=>gid('pc-input').focus(),250);
+};
+function pcRenderRoom(){
+  const w=gid('pc-messages'); if(!w||!pcPeer) return;
+  if(!pcRoomMsgs.length){ w.innerHTML='<div class="chat-empty"><i class="fa-regular fa-comment-dots"></i><p>Belum ada pesan. Sapa dulu!</p></div>'; return; }
+  const me=currentUser.id, first=pcSeen.size===0;
+  w.innerHTML=pcRoomMsgs.map(m=>{
+    const out=m.from===me, fresh=!first&&!pcSeen.has(m.id); pcSeen.add(m.id);
+    const t=m.ts?new Date(m.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
+    return `<div class="chat-row ${out?'out':'in'}${fresh?' new':''}">${out?'':avatarHTML(pcPeer,28)}<div class="chat-msg ${out?'outgoing':'incoming'}"><div class="mtxt">${escapeHtml(m.text)}</div><div class="msg-time">${t}</div></div></div>`;
+  }).join('');
+  requestAnimationFrame(()=>{w.scrollTop=w.scrollHeight;});
+}
+window.pcCloseRoom=function(){ pcCleanup(); openPrivateHome(); };
+function pcCleanup(){ if(pcUnsubRoom){pcUnsubRoom();pcUnsubRoom=null;} pcPeer=null; }
+window.pcSend=async function(){
+  if(!pcPeer||!currentUser) return;
+  const inp=gid('pc-input'), text=inp.value.trim(); if(!text) return;
+  if(!LV[currentUser.access]){
+    try{ const mu=(await get(ref(db,'users/'+currentUser.id+'/mutedUntil'))).val();
+      if(mu&&mu>Date.now()) return showToast('Kamu di-mute sampai '+new Date(mu).toLocaleString('id-ID'),'error'); }catch(e){}
+  }
+  inp.value='';
+  const me=currentUser.id, peer=pcPeer.id, now=Date.now(), last=text.slice(0,60);
+  try{
+    await push(ref(db,'private_chats/'+pcId(me,peer)+'/messages'),{from:me,text,ts:now});
+    await update(ref(db,'user_chats/'+me+'/'+peer),{peerName:pcPeer.username||'User',last,ts:now,unread:0});
+    await update(ref(db,'user_chats/'+peer+'/'+me),{peerName:currentUser.username,last,ts:now});
+    await runTransaction(ref(db,'user_chats/'+peer+'/'+me+'/unread'),c=>(c||0)+1);
+  }catch(e){ inp.value=text; showToast('Gagal kirim: '+(e.message||'periksa koneksi'),'error'); }
+};
+gid('pc-input').addEventListener('keydown',e=>{ if(e.key==='Enter') pcSend(); });
+function startPrivateWatch(){
+  if(!currentUser) return;
+  let prev=null;
+  onValue(ref(db,'user_chats/'+currentUser.id),s=>{
+    pcConvs=s.val()||{};
+    const total=Object.values(pcConvs).reduce((n,v)=>n+(v.unread||0),0);
+    const b=gid('pc-badge'), d=gid('sb-dot');
+    if(b){ b.textContent=total>99?'99+':total; b.classList.toggle('hidden',!total); }
+    if(d) d.classList.toggle('hidden',!total);
+    for(const [id,v] of Object.entries(pcConvs)){
+      if(pcPeer&&pcPeer.id===id&&(v.unread||0)>0) update(ref(db,'user_chats/'+currentUser.id+'/'+id),{unread:0}).catch(()=>{});
+      else if(prev&&(v.unread||0)>((prev[id]&&prev[id].unread)||0)) showToast('Pesan baru dari '+(v.peerName||'User'),'info');
+    }
+    prev=pcConvs;
+    if(!gid('page-private-chat').classList.contains('hidden')&&!gid('pc-list-view').classList.contains('hidden')) pcRenderList();
+  });
+}
+
+// ── UNLOCK PANEL ──
+function quotaState(){
+  if(!currentUser) return {unl:false,left:0,bonus:0,ok:false};
+  if(hasUnlimitedQuota()) return {unl:true,left:3,bonus:0,ok:true};
+  checkDailyQuota();
+  const used=currentUser.premiumUsedToday||0, bonus=currentUser.bonusQuota||0, left=Math.max(0,3-used);
+  return {unl:false,left,bonus,ok:left>0||bonus>0};
+}
+function lockPanel(){
+  const q=quotaState();
+  const keys=q.unl?'<i class="fa-solid fa-infinity on"></i>':[0,1,2].map(i=>`<i class="fa-solid fa-key ${i<q.left?'on':''}"></i>`).join('');
+  const cost=q.unl?'Role kamu <b>bebas biaya</b>':q.left>0?`Biaya <b>1 Key</b> · sisa <b>${q.left}/3</b> hari ini`:q.bonus>0?`Key harian habis · pakai <b>1 Bonus Key</b> (sisa ${q.bonus})`:'<b>Key habis</b> untuk hari ini';
+  const chip=q.unl?'Gratis':q.left>0?'-1 Key':q.bonus>0?'-1 Bonus':'';
+  const btn=q.ok
+    ?`<button class="sm-unlock" onclick="unlockScript()"><i class="fa-solid fa-lock-open"></i> Unlock Script${chip?`<em>${chip}</em>`:''}</button>`
+    :`<button class="sm-unlock alt" onclick="closeModal();openAccPanel('redeem')"><i class="fa-solid fa-ticket"></i> Redeem Code untuk Tambah Key</button>`;
+  return `<div class="sm-lock"><div class="lk-ring"><i class="fa-solid fa-lock"></i></div><b>Script Premium</b><span class="lk-sub">Kode terkunci sampai kamu menekan Unlock</span>
+    <div class="lk-cost"><div class="lk-keys">${keys}</div><div class="lk-txt">${cost}</div></div>${btn}<small>Belum ada key yang terpakai sebelum kamu menekan Unlock</small></div>`;
 }
 
 // ── RIPPLE TOMBOL ──

@@ -230,7 +230,7 @@
 <canvas id="network-canvas"></canvas>
 <div class="bg-overlay"></div>
 
-<a href="/" class="back-btn" aria-label="Kembali ke beranda">
+<a href="/" class="back-btn" id="backBtn" aria-label="Kembali ke halaman sebelumnya">
   <i class="fa-solid fa-arrow-left"></i>
   <span>Kembali</span>
 </a>
@@ -335,5 +335,20 @@
   window.addEventListener('resize', initParticles);
 </script>
 
+<script>
+  // Tombol Kembali: balik ke halaman sebelumnya, fallback ke beranda
+  document.getElementById('backBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    var ref = document.referrer;
+    var sameOrigin = ref && new URL(ref).origin === location.origin;
+    if (sameOrigin && history.length > 1) {
+      history.back();
+    } else if (ref) {
+      location.href = ref;
+    } else {
+      location.href = '/';
+    }
+  });
+</script>
 </body>
 </html>
